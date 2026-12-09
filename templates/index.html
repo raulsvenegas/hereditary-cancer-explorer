@@ -1,0 +1,1301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>{{ title }}</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='motion.css') }}">
+<script defer src="{{ url_for('static', filename='motion.js') }}"></script>
+
+<style>
+
+/* ==============================
+   DESIGN SYSTEM
+   ============================== */
+
+:root {
+    --navy: #103747;
+    --teal: #087f83;
+    --teal-light: #e5f4f2;
+    --text: #193b49;
+    --muted: #516d7a;
+    --background: #f3f7f8;
+    --border: #dfe9ec;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.hce-home {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* Compact shared navigation on homepage */
+
+body.hce-home #hce-global-nav {
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+body.hce-home #hce-global-nav .hce-top {
+    margin-bottom: 10px;
+}
+
+body.hce-home #hce-global-nav .hce-secondary {
+    margin-top: 7px;
+    padding-top: 7px;
+}
+
+/* ==============================
+   MAIN LAYOUT
+   ============================== */
+
+.home-container {
+    width: min(1440px, 92%);
+    margin: 28px auto 55px;
+}
+
+.section {
+    margin-top: 38px;
+}
+
+.section-title {
+    margin: 0 0 5px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.section-description {
+    color: var(--muted);
+    margin: 0 0 20px;
+    font-size: 14px;
+}
+
+/* ==============================
+   HERO
+   ============================== */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 350px;
+    padding: 48px;
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(68, 184, 180, .30),
+            transparent 52%
+        ),
+        linear-gradient(
+            120deg,
+            #103747,
+            #12515b
+        );
+
+    color: white;
+
+    box-shadow: 0 12px 35px rgba(16, 55, 71, .12);
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 740px;
+}
+
+.eyebrow {
+    color: #a3e6df;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    margin: 15px 0;
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    font-weight: 700;
+}
+
+.hero-description {
+    max-width: 620px;
+    color: #c6e2e6;
+    font-size: 16px;
+    margin-bottom: 28px;
+}
+
+.hero-dna {
+    position: absolute;
+    right: 2%;
+    top: -80px;
+    width: 340px;
+    opacity: .16;
+    pointer-events: none;
+
+    transform: rotate(24deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    [data-motion-active] .hero-dna {
+        animation: dna-arrive 540ms ease-out;
+    }
+}
+
+@keyframes dna-arrive {
+    from { transform: rotate(24deg) translateY(-12px); }
+    to { transform: rotate(24deg) translateY(0); }
+}
+
+/* ==============================
+   GENE SEARCH
+   ============================== */
+
+.search-form {
+    display: flex;
+    max-width: 680px;
+    gap: 8px;
+    padding: 7px;
+    border-radius: 12px;
+    background: white;
+    box-shadow: 0 7px 20px #00000012;
+
+    transition:
+        box-shadow .2s,
+        transform .2s;
+}
+
+.search-form:focus-within {
+    box-shadow: 0 0 0 4px #79d9d44d;
+    transform: translateY(-1px);
+}
+
+.search-input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 0;
+    outline: none;
+    color: var(--text);
+    background: transparent;
+}
+
+.search-button {
+    flex-shrink: 0;
+    padding: 12px 22px;
+    background: var(--teal);
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    font-weight: 600;
+
+    transition: background .18s;
+}
+
+.search-button:hover {
+    background: #06686d;
+}
+
+.quick-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 17px;
+    font-size: 12px;
+    color: #b8d8dd;
+}
+
+.quick-gene {
+    padding: 5px 13px;
+    color: white;
+    background: #ffffff0b;
+    border: 1px solid #ffffff35;
+    border-radius: 20px;
+
+    transition:
+        background .18s,
+        transform .18s;
+}
+
+.quick-gene:is(:hover, :focus-visible) {
+    background: #ffffff25;
+}
+
+/* ==============================
+   STATISTICS CARDS
+   ============================== */
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 22px;
+}
+
+.metric-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 160px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 23px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.metric-card::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    right: -40px;
+    top: -40px;
+    border-radius: 50%;
+    background: #edf7f6;
+}
+
+.icon-box {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: var(--teal-light);
+    color: var(--teal);
+    border-radius: 11px;
+}
+
+.icon-box svg {
+    width: 22px;
+    height: 22px;
+}
+
+.metric-number {
+    display: block;
+    margin-top: 13px;
+    color: var(--teal);
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.2;
+    font-weight: 750;
+    letter-spacing: -1.3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.metric-label {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ==============================
+   EXPLORER CARDS
+   ============================== */
+
+.explorers-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.explorer-card {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 210px;
+    padding: 24px;
+
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease;
+}
+
+.explorer-card .icon-box {
+    width: 48px;
+    height: 48px;
+}
+
+:is(.metric-card, .explorer-card) .icon-box {
+    transition: background-color .2s, color .2s;
+}
+
+:is(.metric-card, .explorer-card) .icon-box svg {
+    transition: transform .2s cubic-bezier(.2, .68, .25, 1);
+}
+
+.explorer-card:focus-visible {
+    border-color: var(--teal);
+}
+
+.explorer-card:focus-visible .icon-box {
+    background-color: var(--teal);
+    color: white;
+}
+
+@media (hover: hover) {
+    :is(.metric-card, .explorer-card):hover {
+        transform: translateY(-4px);
+        border-color: #8fc9c8;
+        box-shadow: 0 12px 28px #10374717;
+    }
+
+    :is(.metric-card, .explorer-card):hover .icon-box {
+        background-color: var(--teal);
+        color: white;
+    }
+
+    :is(.metric-card, .explorer-card):hover .icon-box svg {
+        transform: scale(1.1);
+    }
+
+    .quick-gene:hover {
+        transform: translateY(-2px);
+    }
+}
+
+.explorer-card h3 {
+    margin: 15px 0 5px;
+    font-size: 19px;
+    letter-spacing: -.3px;
+}
+
+.explorer-card p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.explore-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.chevron {
+    font-size: 25px;
+    line-height: 1;
+
+    transition: transform .2s;
+}
+
+.explorer-card:focus-visible .chevron {
+    transform: translateX(4px);
+}
+
+@media (hover: hover) {
+    .explorer-card:hover .chevron {
+        transform: translateX(4px);
+    }
+}
+
+/* ==============================
+   PRIVATE RESEARCH WORKSPACE
+   ============================== */
+
+.study-workspace {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+
+    border-radius: 18px;
+    padding: 28px;
+
+    background: linear-gradient(
+        120deg,
+        #e0f1ef,
+        #edf6f6
+    );
+
+    border: 1px solid #cfe5e2;
+}
+
+.study-workspace h2 {
+    font-size: 24px;
+    margin: 5px 0;
+}
+
+.study-workspace p {
+    color: #537782;
+    margin: 0;
+    max-width: 700px;
+}
+
+.private-label {
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.primary-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+
+    border-radius: 9px;
+    padding: 12px 20px;
+
+    background: var(--teal);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        transform .18s,
+        background .18s;
+}
+
+.primary-link:hover {
+    transform: translateY(-2px);
+    background: #07686d;
+}
+
+/* ==============================
+   CHART PANEL
+   ============================== */
+
+.chart-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.chart-container {
+    width: 100%;
+    overflow: hidden;
+}
+
+.chart-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 5px 0;
+}
+
+/* ==============================
+   GENE CATALOGUE
+   ============================== */
+
+.gene-panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.gene-filter {
+    width: min(100%, 400px);
+    padding: 12px 15px;
+    border: 1px solid #cadde0;
+    border-radius: 9px;
+    color: var(--text);
+    outline: none;
+    margin-bottom: 22px;
+
+    transition:
+        border-color .2s,
+        box-shadow .2s;
+}
+
+.gene-filter:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #087f8315;
+}
+
+.gene-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(125px, 1fr));
+    gap: 10px;
+}
+
+.gene-tile {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 12px 14px;
+
+    background: #f7fafb;
+    color: var(--teal);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition:
+        background .18s,
+        border-color .18s,
+        transform .18s;
+}
+
+.gene-tile[hidden] {
+    display: none;
+}
+
+.gene-tile:is(:hover, :focus-visible) {
+    border-color: #92c9c7;
+    background: var(--teal-light);
+}
+
+@media (hover: hover) {
+    .gene-tile:hover {
+        transform: translateY(-2px);
+    }
+
+    .gene-tile:hover .chevron {
+        transform: translateX(3px);
+    }
+}
+
+.gene-count {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+/* ==============================
+   SCIENTIFIC REFERENCES
+   ============================== */
+
+.sources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.source-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    padding: 9px 16px;
+    color: #557580;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.footer {
+    margin-top: 45px;
+    padding: 25px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ==============================
+   KEYBOARD FOCUS
+   ============================== */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #70c4c4;
+    outline-offset: 4px;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+   ============================== */
+
+@media (max-width: 1050px) {
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .explorers-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero-dna {
+        right: -100px;
+        opacity: .10;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .home-container {
+        width: 94%;
+        margin-top: 15px;
+    }
+
+    .hero {
+        padding: 25px;
+        border-radius: 15px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .search-form {
+        gap: 3px;
+    }
+
+    .search-button {
+        padding: 10px 12px;
+    }
+
+    .metric-card {
+        padding: 17px;
+        min-height: 145px;
+    }
+
+    .metrics-grid,
+    .explorers-grid {
+        gap: 10px;
+    }
+
+    .explorers-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chart-panel,
+    .gene-panel {
+        padding: 17px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    :is(.search-form, .search-button, .quick-gene, .metric-card, .explorer-card,
+        .icon-box, .icon-box svg, .chevron, .primary-link, .gene-filter, .gene-tile) {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body class="hce-home">
+
+{% set root = request.script_root %}
+
+<!-- Local SVG icon library -->
+
+<svg xmlns="http://www.w3.org/2000/svg"
+style="position:absolute;width:0;height:0;overflow:hidden"
+aria-hidden="true">
+
+<symbol id="icon-dna" viewBox="0 0 24 24">
+
+<path d="M5 2 C5 8 19 8 19 12 S5 18 5 22
+         M19 2 C19 8 5 8 5 12 S19 18 19 22
+         M7 5 H17 M7 19 H17 M9 9 H15 M9 15 H15"/>
+
+</symbol>
+
+<symbol id="icon-variant" viewBox="0 0 24 24">
+
+<path d="M5 3 V21 M19 3 V21
+         M5 6 H19 M5 12 H15 M9 18 H19"/>
+
+<circle cx="19" cy="12" r="2"/>
+
+</symbol>
+
+<symbol id="icon-layers" viewBox="0 0 24 24">
+
+<path d="M12 3 L22 8 L12 13 L2 8 Z
+         M2 12 L12 17 L22 12
+         M2 16 L12 21 L22 16"/>
+
+</symbol>
+
+<symbol id="icon-cube" viewBox="0 0 24 24">
+
+<path d="M12 2 L21 7 V17 L12 22 L3 17 V7 Z
+         M3 7 L12 12 L21 7 M12 12 V22"/>
+
+</symbol>
+
+<symbol id="icon-network" viewBox="0 0 24 24">
+
+<circle cx="12" cy="5" r="3"/>
+<circle cx="5" cy="19" r="3"/>
+<circle cx="19" cy="19" r="3"/>
+
+<path d="M10 8 L6 16 M14 8 L18 16 M8 19 H16"/>
+
+</symbol>
+
+<symbol id="icon-coordinate" viewBox="0 0 24 24">
+
+<path d="M3 5 H21 M3 19 H21
+         M7 5 V9 M12 5 V12 M17 5 V9
+         M7 15 V19 M17 15 V19
+         M12 12 V19"/>
+
+<circle cx="12" cy="12" r="2"/>
+
+</symbol>
+
+</svg>
+
+{% macro icon(name) %}
+
+<div class="icon-box">
+
+<svg viewBox="0 0 24 24"
+fill="none"
+stroke="currentColor"
+stroke-width="1.6"
+stroke-linecap="round"
+stroke-linejoin="round"
+aria-hidden="true">
+
+<use href="#icon-{{ name }}"></use>
+
+</svg>
+
+</div>
+
+{% endmacro %}
+
+
+<main class="home-container" data-motion>
+
+<!-- ==============================
+     HERO AND SEARCH
+     ============================== -->
+
+<section class="hero">
+
+<svg class="hero-dna"
+viewBox="0 0 220 340"
+fill="none"
+stroke="#caffff"
+stroke-width="5"
+aria-hidden="true">
+
+<path d="M40 0 C40 85 180 85 180 170
+         S40 255 40 340
+         M180 0 C180 85 40 85 40 170
+         S180 255 180 340"/>
+
+<path stroke-width="3"
+d="M52 28 H168 M75 56 H145
+   M75 114 H145 M52 142 H168
+   M52 198 H168 M75 226 H145
+   M75 284 H145 M52 312 H168"/>
+
+</svg>
+
+<div class="hero-content">
+
+<div class="eyebrow">
+Integrated genomic research platform
+</div>
+
+<h1 data-reveal-title>
+Explore the genetics<br>
+of hereditary cancer.
+</h1>
+
+<p class="hero-description">
+
+Connect genomic variation, protein function,
+molecular structures and clinical evidence
+within one research platform.
+
+</p>
+
+<form class="search-form"
+method="get"
+action="{{ root }}/science">
+
+<input
+    class="search-input"
+    name="gene"
+    list="gene-suggestions"
+    placeholder="Search a gene, e.g. BRCA1..."
+    aria-label="Search a gene"
+    autocomplete="off"
+    required
+>
+
+<button class="search-button" type="submit">
+Search <span aria-hidden="true">&rsaquo;</span>
+</button>
+
+</form>
+
+<datalist id="gene-suggestions">
+
+{% for gene in genes %}
+
+{% set symbol = gene.gene_symbol
+   if gene.gene_symbol is defined
+   else gene.symbol
+   if gene.symbol is defined
+   else gene %}
+
+<option value="{{ symbol }}"></option>
+
+{% endfor %}
+
+</datalist>
+
+<div class="quick-search">
+
+<span>Popular genes:</span>
+
+{% for symbol in ["BRCA1", "BRCA2", "TP53", "RECQL4"] %}
+
+<a class="quick-gene"
+href="{{ root }}/science?gene={{ symbol }}">
+
+{{ symbol }}
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     LIVE DATABASE STATISTICS
+     ============================== -->
+
+<section class="metrics-grid" aria-label="Database statistics" data-reveal-group>
+
+{% set metrics = [
+    ("dna", home_metrics.gene_count, "Reference genes"),
+    ("variant", home_metrics.variant_count, "ClinVar variant records"),
+    ("layers", home_metrics.protein_count, "Reference proteins"),
+    ("cube", home_metrics.structure_count, "AlphaFold models")
+] %}
+
+{% for icon_name, value, label in metrics %}
+
+<article class="metric-card" data-reveal="{{ loop.cycle('left', 'up', 'up', 'right') }}">
+
+{{ icon(icon_name) }}
+
+{% set formatted_value = "{:,}".format(value) %}
+<strong class="metric-number">
+    <span class="hce-motion-sr-only">{{ formatted_value }}</span>
+    <span data-count="{{ value }}" aria-hidden="true">{{ formatted_value }}</span>
+</strong>
+
+<div class="metric-label">
+{{ label }}
+</div>
+
+</article>
+
+{% endfor %}
+
+</section>
+
+
+<!-- ==============================
+     SCIENTIFIC EXPLORERS
+     ============================== -->
+
+<section class="section">
+
+<h2 class="section-title">
+Explore the platform
+</h2>
+
+<p class="section-description">
+Access connected genomic and molecular research tools.
+</p>
+
+<div class="explorers-grid" data-reveal-group>
+
+{% set explorers = [
+
+    (
+        "dna",
+        "Gene Profile",
+        "Integrated gene information and scientific context.",
+        "/science"
+    ),
+
+    (
+        "variant",
+        "Genome Explorer",
+        "Explore transcripts, exons and genomic architecture.",
+        "/genome"
+    ),
+
+    (
+        "layers",
+        "Protein Explorer",
+        "Investigate functional domains and protein annotations.",
+        "/protein"
+    ),
+
+    (
+        "cube",
+        "Molecular 3D",
+        "Explore interactive AlphaFold protein structures.",
+        "/molecular"
+    ),
+
+    (
+        "coordinate",
+        "Coordinate Mapper",
+        "Connect validated transcript and protein references.",
+        "/coordinates"
+    ),
+
+    (
+        "network",
+        "Cancer Explorer",
+        "Explore hereditary cancer and gene–disease associations.",
+        "/cancer"
+    ),
+
+
+    (
+        "network",
+        "Disease Network",
+        "Explore interactive gene-disease relationships and clinical evidence.",
+        "/diseases"
+    )
+] %}
+
+{% for icon_name, name, description, path in explorers %}
+
+<a class="explorer-card" data-reveal="{{ loop.cycle('left', 'up', 'right') }}"
+href="{{ root }}{{ path }}">
+
+{{ icon(icon_name) }}
+
+<h3>{{ name }}</h3>
+
+<p>{{ description }}</p>
+
+<div class="explore-link">
+
+<span>Explore module</span>
+
+<span class="chevron" aria-hidden="true">
+&rsaquo;
+</span>
+
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     PRIVATE STUDY MODE
+     ============================== -->
+
+{% if study_mode %}
+
+<section class="section study-workspace" data-reveal="up">
+
+<div>
+
+<div class="private-label">
+Private research mode
+</div>
+
+<h2>Research study workspace</h2>
+
+<p>
+
+Explore original study variants, predicted molecular
+consequences, clinical classifications and scientific
+evidence.
+
+</p>
+
+</div>
+
+<a class="primary-link"
+href="{{ root }}/study/molecular">
+
+Open workspace
+<span class="chevron" aria-hidden="true">&rsaquo;</span>
+
+</a>
+
+</section>
+
+{% endif %}
+
+
+<!-- ==============================
+     CLINVAR INTERACTIVE CHART
+     ============================== -->
+
+<section class="section chart-panel">
+
+<div data-reveal="slide">
+<h2 class="section-title">
+Clinical variant landscape
+</h2>
+
+<p class="section-description">
+
+Distribution of public ClinVar variant records
+across the reference gene catalogue.
+
+</p>
+</div>
+
+<div class="chart-container">
+
+{{ home_graph | safe }}
+
+</div>
+
+<p class="chart-note">
+
+Variant record counts reflect the local ClinVar
+catalogue and must not be interpreted as disease
+prevalence or patient counts.
+
+</p>
+
+</section>
+
+
+<!-- ==============================
+     SEARCHABLE GENE CATALOGUE
+     ============================== -->
+
+<section class="section gene-panel">
+
+<h2 class="section-title">
+Gene catalogue
+</h2>
+
+<p class="section-description">
+
+Select a gene to access its integrated scientific profile.
+
+</p>
+
+<input
+    id="gene-filter"
+    class="gene-filter"
+    placeholder="Filter genes..."
+    aria-label="Filter gene catalogue"
+    autocomplete="off"
+>
+
+<div class="gene-count"
+id="gene-count"
+aria-live="polite">
+
+{{ genes|length }} genes available
+
+</div>
+
+<div class="gene-grid">
+
+{% for gene in genes %}
+
+{% set symbol = gene.gene_symbol
+   if gene.gene_symbol is defined
+   else gene.symbol
+   if gene.symbol is defined
+   else gene %}
+
+<a class="gene-tile"
+data-gene="{{ symbol }}"
+href="{{ root }}/science?gene={{ symbol|urlencode }}">
+
+<span>{{ symbol }}</span>
+
+<span class="chevron" aria-hidden="true">
+&rsaquo;
+</span>
+
+</a>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<!-- ==============================
+     DATA SOURCES
+     ============================== -->
+
+<section class="section">
+
+<h2 class="section-title" data-reveal="slide">
+Scientific data sources
+</h2>
+
+<p class="section-description">
+
+Reference resources used across the research platform.
+
+</p>
+
+<div class="sources">
+
+{% for source in [
+    "ClinVar",
+    "Ensembl",
+    "UniProt",
+    "AlphaFold DB",
+    "NCBI RefSeq",
+    "MANE",
+    "HGNC",
+    "GenCC",
+    "MONDO"
+] %}
+
+<div class="source-item">
+{{ source }}
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+
+<footer class="footer">
+
+<strong>Hereditary Cancer Explorer</strong>
+
+<p>
+
+An integrated genomic research platform for
+hereditary cancer data exploration.
+
+Research and educational use. Not intended
+for independent clinical decision-making.
+
+</p>
+
+<a href="{{ root }}/about">About</a>
+
+&nbsp; · &nbsp;
+
+<a href="{{ root }}/help">Documentation</a>
+
+&nbsp; · &nbsp;
+
+<a href="{{ root }}/api">API</a>
+
+</footer>
+
+</main>
+
+
+<script>
+
+/* ==============================
+   LIVE GENE FILTER
+   ============================== */
+
+const filter = document.getElementById("gene-filter");
+
+const geneTiles = Array.from(
+    document.querySelectorAll(".gene-tile")
+);
+
+const countLabel = document.getElementById("gene-count");
+
+filter.addEventListener("input", () => {
+
+    const search = filter.value.trim().toUpperCase();
+
+    let visible = 0;
+
+    geneTiles.forEach(tile => {
+
+        const matches = tile.dataset.gene
+            .toUpperCase()
+            .includes(search);
+
+        tile.hidden = !matches;
+
+        if (matches) {
+            visible++;
+        }
+    });
+
+    countLabel.textContent =
+        `${visible} of ${geneTiles.length} genes`;
+});
+
+</script>
+
+</body>
+
+</html>

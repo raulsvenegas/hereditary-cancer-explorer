@@ -1,0 +1,3714 @@
+
+/* ==========================================
+   HEREDITARY CANCER EXPLORER
+   Shared visual identity
+   ========================================== */
+
+@font-face {
+    font-family: "Instrument Serif";
+    src: url("../fonts/InstrumentSerif-Regular.ttf")
+         format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Manrope";
+    src: url("../fonts/Manrope-Variable.ttf")
+         format("truetype");
+    font-weight: 200 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "IBM Plex Mono";
+    src: url("../fonts/IBMPlexMono-Regular.ttf")
+         format("truetype");
+    font-weight: 400;
+    font-display: swap;
+}
+
+
+/* ==========================================
+   DESIGN TOKENS
+   ========================================== */
+
+:root {
+    --hce-plum: #2A2038;
+    --hce-violet: #675078;
+    --hce-gold: #E2BE78;
+    --hce-lavender: #EEE8F2;
+    --hce-ivory: #F7F4EF;
+    --hce-white: #FFFFFF;
+
+    --hce-text: #302838;
+    --hce-muted: #716978;
+    --hce-border: #E4DDE6;
+
+    --hce-font: "Manrope", "Segoe UI", sans-serif;
+    --hce-heading: "Instrument Serif", Georgia, serif;
+    --hce-mono: "IBM Plex Mono", Consolas, monospace;
+
+    --hce-transition: 200ms ease;
+    --hce-radius: 14px;
+}
+
+
+/* ==========================================
+   GLOBAL TYPOGRAPHY
+   ========================================== */
+
+body,
+body.hce-home {
+    background: var(--hce-ivory) !important;
+    font-family: var(--hce-font) !important;
+    color: var(--hce-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+input,
+select,
+button,
+textarea {
+    font-family: var(--hce-font) !important;
+}
+
+h1 {
+    font-family: var(--hce-heading) !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.7px;
+}
+
+h2,
+h3,
+h4 {
+    font-family: var(--hce-font) !important;
+}
+
+code,
+pre,
+.identifier,
+.hgvs,
+.accession,
+.sequence {
+    font-family: var(--hce-mono) !important;
+}
+
+[data-count],
+.metric-number {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   GLOBAL NAVIGATION
+   ========================================== */
+
+#hce-global-nav {
+    background: var(--hce-plum) !important;
+    border-bottom: 2px solid var(--hce-gold) !important;
+
+    font-family: var(--hce-font) !important;
+
+    padding-top: 13px !important;
+    padding-bottom: 12px !important;
+}
+
+#hce-global-nav .hce-top {
+    margin-bottom: 10px !important;
+}
+
+#hce-global-nav a.hce-brand {
+    font-family: var(--hce-font) !important;
+    font-size: 20px;
+    font-weight: 750;
+    color: white !important;
+}
+
+#hce-global-nav a.hce-brand:hover {
+    color: var(--hce-gold) !important;
+}
+
+#hce-global-nav a.hce-link {
+    color: #E5DBED !important;
+    background: transparent !important;
+    font-size: 13px;
+    font-weight: 550;
+    transition:
+        background-color var(--hce-transition),
+        color var(--hce-transition);
+}
+
+#hce-global-nav a.hce-link:hover {
+    background: #FFFFFF12 !important;
+    color: white !important;
+    transform: none;
+}
+
+#hce-global-nav a.hce-active,
+#hce-global-nav a.hce-active:hover {
+    background: var(--hce-gold) !important;
+    color: var(--hce-plum) !important;
+    font-weight: 750 !important;
+}
+
+#hce-global-nav .hce-label {
+    color: var(--hce-gold) !important;
+    letter-spacing: 1px;
+    font-size: 10px;
+}
+
+#hce-global-nav .hce-context {
+    color: #D8CEDF !important;
+}
+
+#hce-global-nav .hce-secondary {
+    margin-top: 6px !important;
+    padding-top: 6px !important;
+}
+
+#hce-global-nav .hce-mode {
+    background: #FFFFFF0D;
+    border-color: #FFFFFF24;
+    color: #E5DBED;
+}
+
+
+/* ==========================================
+   HOMEPAGE
+   Preserve the existing layout and animation
+   ========================================== */
+
+body.hce-home {
+    --navy: var(--hce-plum);
+    --teal: var(--hce-violet);
+    --teal-light: var(--hce-lavender);
+    --text: var(--hce-text);
+    --muted: var(--hce-muted);
+    --background: var(--hce-ivory);
+    --border: var(--hce-border);
+    --white: var(--hce-white);
+}
+
+body.hce-home .hero {
+    background:
+        radial-gradient(
+            ellipse at 90% 10%,
+            rgba(103, 80, 120, .55),
+            transparent 55%
+        ),
+        linear-gradient(
+            125deg,
+            #2A2038,
+            #46334F
+        ) !important;
+
+    box-shadow: 0 12px 32px #2A203812;
+}
+
+body.hce-home .hero h1 {
+    font-family: var(--hce-heading) !important;
+    font-size: clamp(38px, 4.5vw, 64px);
+    font-weight: 400 !important;
+    line-height: 1.04;
+    letter-spacing: -0.7px;
+}
+
+body.hce-home .eyebrow {
+    color: var(--hce-gold) !important;
+}
+
+body.hce-home .hero-description {
+    color: #DDD2E5 !important;
+}
+
+body.hce-home .hero-dna {
+    stroke: var(--hce-gold) !important;
+    opacity: .23;
+}
+
+/* Preserve the original DNA animation. */
+
+body.hce-home .search-form {
+    border-radius: 38px;
+    padding: 8px;
+}
+
+body.hce-home .search-input {
+    font-size: 17px;
+    padding-left: 19px;
+}
+
+body.hce-home .search-button {
+    background: var(--hce-gold) !important;
+    color: var(--hce-plum) !important;
+    border-radius: 28px;
+    font-weight: 750;
+}
+
+body.hce-home .search-button:hover {
+    background: #D5AC64 !important;
+}
+
+body.hce-home .search-form:focus-within {
+    box-shadow: 0 0 0 4px #E2BE7840;
+}
+
+body.hce-home .quick-search {
+    color: #D8CEDF;
+}
+
+body.hce-home .quick-gene:hover {
+    background: #E2BE7820;
+    border-color: var(--hce-gold);
+}
+
+body.hce-home .metric-card,
+body.hce-home .explorer-card,
+body.hce-home .chart-panel,
+body.hce-home .gene-panel {
+    border-color: var(--hce-border);
+    background: var(--hce-white);
+}
+
+body.hce-home .metric-card::after {
+    background: var(--hce-lavender);
+}
+
+body.hce-home .metric-number {
+    color: var(--hce-violet) !important;
+}
+
+body.hce-home .icon-box {
+    background: var(--hce-lavender);
+    color: var(--hce-violet);
+}
+
+body.hce-home .explorer-card:hover .icon-box {
+    background: var(--hce-violet);
+    color: white;
+}
+
+body.hce-home .metric-card:hover,
+body.hce-home .explorer-card:hover {
+    border-color: #BBA9C8;
+    box-shadow: 0 9px 24px #2A203810;
+    transform: translateY(-2px);
+}
+
+body.hce-home .explore-link,
+body.hce-home .gene-tile {
+    color: var(--hce-violet);
+}
+
+body.hce-home .gene-tile {
+    background: #FAF8FB;
+}
+
+body.hce-home .gene-tile:hover {
+    background: var(--hce-lavender);
+    border-color: #BBA9C8;
+}
+
+body.hce-home .study-workspace {
+    background: linear-gradient(
+        120deg,
+        #EEE8F2,
+        #F5F0F6
+    );
+    border-color: var(--hce-border);
+}
+
+body.hce-home .study-workspace p {
+    color: var(--hce-muted);
+}
+
+body.hce-home .primary-link {
+    background: var(--hce-violet);
+    color: white;
+}
+
+body.hce-home .primary-link:hover {
+    background: var(--hce-plum);
+}
+
+
+/* ==========================================
+   LEGACY PAGE HEADERS
+   ========================================== */
+
+body:not(.hce-home) > header {
+    background: var(--hce-plum) !important;
+    color: white !important;
+}
+
+body:not(.hce-home) > header h1 {
+    color: white !important;
+}
+
+body:not(.hce-home) > header a {
+    color: var(--hce-gold) !important;
+}
+
+
+/* ==========================================
+   DISEASE NETWORK
+   ========================================== */
+
+body:has(#network) {
+    --graphite: var(--hce-plum);
+    --accent: var(--hce-violet);
+    --copper: var(--hce-gold);
+    --ivory: var(--hce-ivory);
+    --sand: var(--hce-border);
+    --muted: var(--hce-muted);
+}
+
+body:has(#network) .hero {
+    background: linear-gradient(
+        120deg,
+        #2A2038,
+        #46334F
+    ) !important;
+}
+
+body:has(#network) .hero p {
+    color: #DDD2E5;
+}
+
+body:has(#network) .metric:hover {
+    border-color: #BBA9C8;
+    box-shadow: 0 9px 24px #2A203810;
+    transform: translateY(-2px);
+}
+
+body:has(#network) button:hover,
+body:has(#network) .action-link:hover {
+    background: var(--hce-plum);
+}
+
+body:has(#network) .network-frame {
+    background: var(--hce-ivory);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 2px solid var(--hce-violet);
+    outline-offset: 3px;
+}
+
+#hce-global-nav a:focus-visible {
+    outline-color: var(--hce-gold) !important;
+}
+
+@media (max-width: 600px) {
+
+    body.hce-home .search-input {
+        font-size: 13px;
+        padding-left: 8px;
+    }
+
+    body.hce-home .hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #hce-global-nav a,
+    .metric-card,
+    .explorer-card,
+    .search-button,
+    .hero-dna {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* ==========================================
+   HCE LEGACY MODULE THEME 119.6
+   ========================================== */
+
+
+/* Shared legacy design tokens */
+
+body:not(.hce-home) {
+
+    --navy: var(--hce-plum);
+    --teal: var(--hce-violet);
+
+    --teal-light: var(--hce-lavender);
+
+    --background: var(--hce-ivory);
+    --bg: var(--hce-ivory);
+
+    --border: var(--hce-border);
+    --line: var(--hce-border);
+
+    --text: var(--hce-text);
+    --muted: var(--hce-muted);
+
+    color: var(--hce-text);
+
+}
+
+
+/* ==========================================
+   HEADINGS
+   ========================================== */
+
+body:not(.hce-home) main h1,
+body:not(.hce-home) .panel h1,
+body:not(.hce-home) .card h1 {
+
+    color: var(--hce-plum);
+
+}
+
+body:not(.hce-home) h2,
+body:not(.hce-home) h3,
+body:not(.hce-home) h4 {
+
+    color: var(--hce-plum);
+
+    letter-spacing: -.4px;
+
+}
+
+body:not(.hce-home) header p {
+
+    color: #DDD2E5 !important;
+
+}
+
+body:not(.hce-home) header a {
+
+    color: var(--hce-gold) !important;
+
+}
+
+
+/* ==========================================
+   PANELS AND STATISTICS
+   ========================================== */
+
+body:not(.hce-home) :is(
+    .panel,
+    .card,
+    .publication
+) {
+
+    border-color: var(--hce-border);
+
+    box-shadow: 0 4px 18px #2A203806;
+
+}
+
+body:not(.hce-home) .metric {
+
+    border-color: var(--hce-border);
+
+}
+
+body:not(.hce-home) .metric strong,
+body:not(.hce-home) .metric-number,
+body:not(.hce-home) [data-count] {
+
+    color: var(--hce-violet);
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+body:not(.hce-home) .muted {
+
+    color: var(--hce-muted);
+
+}
+
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+body:not(.hce-home) th {
+
+    background: var(--hce-lavender);
+
+    color: var(--hce-plum);
+
+}
+
+body:not(.hce-home) :is(th, td) {
+
+    border-color: var(--hce-border);
+
+}
+
+body:not(.hce-home) tbody tr:hover td {
+
+    background: #FAF8FB;
+
+}
+
+
+/* ==========================================
+   INPUTS
+   ========================================== */
+
+body:not(.hce-home) :is(
+    input,
+    select,
+    textarea
+) {
+
+    border-color: var(--hce-border);
+
+    color: var(--hce-text);
+
+}
+
+body:not(.hce-home) :is(
+    input,
+    select,
+    textarea
+):focus {
+
+    border-color: var(--hce-violet);
+
+}
+
+
+/* ==========================================
+   STANDARD INTERNAL LINKS
+   ========================================== */
+
+body:not(.hce-home)
+:is(main, .panel, .card)
+a:not(.button, .action-link, .primary-link) {
+
+    color: var(--hce-violet);
+
+}
+
+
+/* ==========================================
+   STANDARD BUTTON TRANSITIONS
+   ========================================== */
+
+body:not(.hce-home) button {
+
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        box-shadow 180ms ease,
+        transform 180ms ease;
+
+}
+
+@media (hover: hover) {
+
+    body:not(.hce-home) button:hover {
+
+        transform: translateY(-1px);
+
+    }
+
+}
+
+
+/* ==========================================
+   GENE PROFILE
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/science"])
+.tag {
+
+    background: var(--hce-lavender);
+
+    color: var(--hce-violet);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/science"])
+.panel {
+
+    box-shadow: 0 5px 18px #2A203808;
+
+}
+
+
+/* ==========================================
+   GENOME EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/genome"])
+.plot {
+
+    background: #FAF8FB;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/genome"])
+.tag {
+
+    background: var(--hce-lavender);
+
+}
+
+/*
+   Preserve exon, variant marker and
+   biological feature colours.
+*/
+
+
+/* ==========================================
+   PROTEIN EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/protein"])
+.plot {
+
+    background: #FAF8FB;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/protein"])
+svg text {
+
+    fill: var(--hce-text);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/protein"])
+svg a:hover rect,
+
+body:has(#hce-global-nav[data-hce-page="/protein"])
+svg a:focus rect {
+
+    stroke: var(--hce-plum);
+
+}
+
+
+/* ==========================================
+   MOLECULAR EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/molecular"])
+button:hover {
+
+    background: var(--hce-plum);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/molecular"])
+.info {
+
+    background: var(--hce-lavender);
+
+}
+
+/*
+   Keep 3Dmol, pLDDT confidence colours,
+   domains, residue highlights and legends.
+*/
+
+
+/* ==========================================
+   COORDINATE MAPPER AND STUDY MOLECULAR
+   ========================================== */
+
+body:has(#hce-global-nav:is(
+    [data-hce-page="/coordinates"],
+    [data-hce-page="/study/molecular"]
+))
+:is(button, .button) {
+
+    background: var(--hce-violet);
+
+    color: white;
+
+}
+
+body:has(#hce-global-nav:is(
+    [data-hce-page="/coordinates"],
+    [data-hce-page="/study/molecular"]
+))
+:is(button, .button):hover {
+
+    background: var(--hce-plum);
+
+}
+
+body:has(#hce-global-nav:is(
+    [data-hce-page="/coordinates"],
+    [data-hce-page="/study/molecular"]
+))
+.metric {
+
+    background: #FAF8FB;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/coordinates"])
+.residue {
+
+    background: var(--hce-lavender);
+
+    border-color: var(--hce-border);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/coordinates"])
+:is(.residue strong, .arrow) {
+
+    color: var(--hce-violet);
+
+}
+
+
+/* ==========================================
+   CANCER EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/cancer"])
+.chip {
+
+    background: var(--hce-lavender);
+
+    border-color: var(--hce-border);
+
+    color: var(--hce-violet);
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/cancer"])
+.chip:hover {
+
+    background: #E4D9EC;
+
+    transform: translateY(-2px);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/cancer"])
+button:hover {
+
+    background: var(--hce-plum);
+
+}
+
+/*
+   Preserve definitive, strong, moderate,
+   limited, disputed and refuted evidence colours.
+*/
+
+
+/* ==========================================
+   DISEASE NETWORK
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/diseases"])
+.details .eyebrow {
+
+    color: var(--hce-violet) !important;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/diseases"])
+.network-frame {
+
+    background: var(--hce-ivory);
+
+}
+
+#network .network-node circle[fill="#91483F"] {
+
+    fill: var(--hce-violet);
+
+}
+
+#network .network-node circle[fill="#D4A28C"] {
+
+    fill: var(--hce-gold);
+
+}
+
+#network #edges-layer line {
+
+    stroke: #BBA9C8;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/diseases"])
+.gene-dot {
+
+    background: var(--hce-violet);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/diseases"])
+.disease-dot {
+
+    background: var(--hce-gold);
+
+}
+
+
+/* ==========================================
+   LITERATURE EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/literature"])
+.tag {
+
+    background: var(--hce-lavender);
+
+    color: var(--hce-violet);
+
+}
+
+
+/* ==========================================
+   CLASSIFICATION EXPLORER
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/classification"])
+.bar-track {
+
+    background: var(--hce-lavender);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/classification"])
+.label {
+
+    background: #F1EDF4;
+
+}
+
+
+/* ==========================================
+   ORIGINAL VARIANT PAGE
+   ========================================== */
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.scientific-note {
+
+    border-left-color: var(--hce-violet);
+
+    background: #FAF8FB;
+
+    color: var(--hce-text);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.section-navigation a {
+
+    background: var(--hce-lavender);
+
+    color: var(--hce-violet);
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.section-navigation a:hover {
+
+    background: #E4D9EC;
+
+}
+
+
+/* ==========================================
+   SUPPORT AND ORIGINAL SEARCH PAGES
+   ========================================== */
+
+body:has(#hce-global-nav:is(
+    [data-hce-page="/about"],
+    [data-hce-page="/help"],
+    [data-hce-page="/api"],
+    [data-hce-page="/search"]
+)) a:not(.hce-link, .hce-brand) {
+
+    color: var(--hce-violet);
+
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:not(.hce-home) button,
+    body:not(.hce-home) .chip {
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* HCE REFINEMENT 120.6 */
+
+body,
+body.hce-home {
+    background-color: #F7F4EF !important;
+    background-image:
+        url("../img/hce-dna-background.svg?v=1206") !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+
+/* Remove the secondary dark header */
+
+body:not(.hce-home):has(#hce-global-nav) > header,
+body:not(.hce-home):has(#hce-global-nav) > main > header {
+    width: min(1450px, 94%) !important;
+    box-sizing: border-box;
+    margin: 20px auto 8px !important;
+    padding: 8px 0 12px !important;
+    background: transparent !important;
+    color: var(--hce-plum) !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+body:not(.hce-home):has(#hce-global-nav) > header h1,
+body:not(.hce-home):has(#hce-global-nav) > main > header h1 {
+    color: var(--hce-plum) !important;
+    font-family: var(--hce-heading) !important;
+    font-size: clamp(32px, 3.2vw, 46px) !important;
+    font-weight: 400 !important;
+    margin: 0 0 8px !important;
+    line-height: 1.12;
+}
+
+body:not(.hce-home):has(#hce-global-nav) > header p,
+body:not(.hce-home):has(#hce-global-nav) > main > header p {
+    color: var(--hce-muted) !important;
+    font-size: 14px;
+    margin: 6px 0 !important;
+}
+
+body:not(.hce-home):has(#hce-global-nav) > header a,
+body:not(.hce-home):has(#hce-global-nav) > main > header a {
+    color: var(--hce-violet) !important;
+}
+
+
+/* Disease Network: fix invisible title */
+
+body:not(.hce-home):has(#network) main > .hero {
+    background: transparent !important;
+    color: var(--hce-plum) !important;
+    padding: 8px 0 10px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+}
+
+body:not(.hce-home):has(#network) main > .hero h1 {
+    color: var(--hce-plum) !important;
+    font-size: clamp(32px, 3.2vw, 46px) !important;
+    margin: 6px 0 10px !important;
+}
+
+body:not(.hce-home):has(#network) main > .hero p {
+    color: var(--hce-muted) !important;
+}
+
+body:not(.hce-home):has(#network) main > .hero .eyebrow {
+    color: var(--hce-violet) !important;
+}
+
+
+/* Duplicate links */
+
+.hce-duplicate-link[hidden] {
+    display: none !important;
+}
+
+
+/* Preserve readable scientific cards */
+
+body:not(.hce-home) :is(.panel, .card, .publication) {
+    background-color: white;
+    border-color: var(--hce-border);
+}
+
+
+/* Shared card motion */
+
+body:not(.hce-home) :is(.metric, .stat, .stat-card, .stat-box, .kpi) {
+    transition:
+        transform 180ms ease,
+        box-shadow 200ms ease,
+        border-color 200ms ease;
+}
+
+@media (hover: hover) {
+
+    body:not(.hce-home) :is(.metric, .stat, .stat-card, .stat-box, .kpi):hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px #2A203810;
+    }
+}
+
+.hce-counter-accessible {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+
+    body,
+    body.hce-home {
+        background-attachment: scroll !important;
+        background-size: auto 900px !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:not(.hce-home) :is(.metric, .stat, .stat-card, .stat-box, .kpi) {
+        transition: none !important;
+        transform: none !important;
+    }
+}
+
+
+/* HCE VARIANT PROFILE 121.1 */
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) {
+
+    margin: 0;
+    --variant-gutter: max(24px, calc((100% - 1450px) / 2));
+
+}
+
+
+/* Consistent content margins */
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+> :is(h1,h2,h3,p,div,section,article,figure,form,main,ul,ol,hr,details) {
+
+    margin-left: var(--variant-gutter);
+    margin-right: var(--variant-gutter);
+
+}
+
+
+/* Main title */
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) h1 {
+
+    color: var(--hce-plum);
+
+    font-family: var(--hce-heading) !important;
+
+    font-size: clamp(34px, 4vw, 52px);
+
+    margin-top: 25px;
+
+}
+
+
+/* Section headings */
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) h2 {
+
+    color: var(--hce-plum);
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    margin-top: 30px;
+
+    margin-bottom: 16px;
+
+}
+
+
+/* Modern scientific tables */
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) table {
+
+    width: 100%;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hce-border);
+
+    border-radius: 12px;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px #2A203808;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) > table {
+
+    width: calc(100% - 2 * var(--variant-gutter));
+
+    margin: 16px var(--variant-gutter) 24px;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) :is(th,td) {
+
+    padding: 13px 17px;
+
+    border: none;
+
+    border-bottom: 1px solid var(--hce-border);
+
+    text-align: left;
+
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"]) th {
+
+    background: #F1EDF5;
+
+    color: var(--hce-plum);
+
+    font-weight: 650;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+tr:last-child :is(th,td) {
+
+    border-bottom: none;
+
+}
+
+
+/* Section navigation */
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.section-navigation {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    padding: 14px;
+
+    background: #FFFFFF;
+
+    border: 1px solid var(--hce-border);
+
+    border-radius: 12px;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.section-navigation a {
+
+    padding: 10px 15px;
+
+    background: var(--hce-lavender);
+
+    color: var(--hce-violet);
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: background-color 200ms ease;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.section-navigation a:hover {
+
+    background: var(--hce-violet);
+
+    color: white;
+
+}
+
+
+/* Internal and external links */
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+a:not(#hce-global-nav a) {
+
+    color: var(--hce-violet);
+
+    text-decoration-thickness: 1px;
+
+    text-underline-offset: 3px;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+> a {
+
+    display: inline-block;
+
+    margin: 10px var(--variant-gutter);
+
+}
+
+
+/* Scientific visualisation surfaces */
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+img {
+
+    max-width: 100%;
+
+    height: auto;
+
+    border-radius: 12px;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+> img {
+
+    max-width: calc(100% - 2 * var(--variant-gutter));
+
+    margin: 14px var(--variant-gutter);
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+.scientific-note {
+
+    background: #FFFFFF;
+
+    padding: 16px;
+
+    border-left: 4px solid var(--hce-violet);
+
+    border-radius: 0 10px 10px 0;
+
+}
+
+
+body:has(#hce-global-nav[data-hce-page="/variant"])
+hr {
+
+    border: none;
+
+    border-top: 1px solid var(--hce-border);
+
+    margin-top: 25px;
+
+    margin-bottom: 25px;
+
+}
+
+
+@media (max-width: 700px) {
+
+    body:has(#hce-global-nav[data-hce-page="/variant"]) {
+
+        --variant-gutter: 12px;
+
+    }
+
+    body:has(#hce-global-nav[data-hce-page="/variant"])
+    :is(th,td) {
+
+        padding: 8px;
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:has(#hce-global-nav[data-hce-page="/variant"])
+    .section-navigation a {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* HCE FINAL COLOUR DETAILS 121.4 */
+
+
+/* Native interface controls */
+
+input[type="range"],
+input[type="checkbox"],
+input[type="radio"],
+progress {
+
+    accent-color: var(--hce-violet);
+
+}
+
+
+/* Internal gene navigation */
+
+body:has(#hce-global-nav[data-hce-page="/cancer"])
+.chip {
+
+    background: #F1ECF5;
+    color: var(--hce-violet);
+    border: 1px solid #E1D7E8;
+
+    font-weight: 650;
+
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/cancer"])
+.chip:hover {
+
+    background: #E5DBED;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 15px #2A203810;
+
+}
+
+.hce-internal-chip::after {
+
+    content: none !important;
+
+}
+
+
+/* Genome Explorer: exon and legend consistency */
+
+body:has(#hce-global-nav[data-hce-page="/genome"])
+.exon {
+
+    fill: #675078;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/genome"])
+.exon-link:hover .exon,
+
+body:has(#hce-global-nav[data-hce-page="/genome"])
+.exon-link:focus .exon {
+
+    fill: #E2BE78;
+
+}
+
+.hce-exon-legend {
+
+    background-color: #675078 !important;
+
+}
+
+
+/* Molecular coverage bar only */
+
+.hce-coverage-fill {
+
+    fill: #675078 !important;
+
+    background-color: #675078 !important;
+
+}
+
+
+/* Keep existing scientific classification colours. */
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-internal-chip {
+
+        transition: none !important;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* HCE ROUTE TRANSITIONS 122 */
+
+
+/* Native cross-document navigation transitions */
+
+@view-transition {
+    navigation: auto;
+}
+
+
+/* Keep the navigation visually stable */
+
+#hce-global-nav {
+    view-transition-name: hce-navigation;
+}
+
+
+/* Smooth departure */
+
+@keyframes hce-route-out {
+
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+}
+
+
+/* Smooth arrival */
+
+@keyframes hce-route-in {
+
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+::view-transition-old(root) {
+
+    animation: 140ms ease-out both hce-route-out;
+
+}
+
+
+::view-transition-new(root) {
+
+    animation: 230ms
+        cubic-bezier(.22, 1, .36, 1)
+        both hce-route-in;
+
+}
+
+
+::view-transition-old(hce-navigation),
+::view-transition-new(hce-navigation) {
+
+    animation: none;
+
+}
+
+
+::view-transition-group(hce-navigation) {
+
+    animation-duration: 200ms;
+
+}
+
+
+/* Smooth interactive states */
+
+#hce-global-nav a {
+
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease;
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    @view-transition {
+        navigation: none;
+    }
+
+    #hce-global-nav {
+        view-transition-name: none;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    ::view-transition-group(*) {
+
+        animation: none !important;
+
+    }
+
+}
+
+
+/* HCE CANCER INTEGRATION 122.1 */
+
+.hce-explorer-navigation {
+
+    width: min(1450px, 94%);
+
+    margin: 25px auto 0;
+
+    font-family: var(--hce-font);
+
+}
+
+.hce-explorer-kicker {
+
+    color: var(--hce-violet);
+
+    font-size: 11px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.8px;
+
+    margin-bottom: 12px;
+
+}
+
+.hce-explorer-tabs {
+
+    display: flex;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+
+    padding: 8px;
+
+    background: rgba(255,255,255,.82);
+
+    border: 1px solid var(--hce-border);
+
+    border-radius: 16px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow: 0 5px 20px #2A203808;
+
+}
+
+.hce-explorer-tabs .hce-explorer-tab {
+
+    display: flex;
+
+    flex-direction: column;
+
+    flex: 1 1 230px;
+
+    min-width: 0;
+
+    padding: 14px 20px;
+
+    border: 1px solid transparent;
+
+    border-radius: 10px;
+
+    background: transparent;
+
+    color: var(--hce-violet);
+
+    text-decoration: none;
+
+    transition:
+
+        background-color 200ms ease,
+
+        border-color 200ms ease,
+
+        box-shadow 180ms ease,
+
+        transform 180ms ease;
+
+}
+
+.hce-explorer-tabs a.hce-explorer-tab:hover {
+
+    background: var(--hce-lavender);
+
+    transform: translateY(-2px);
+
+}
+
+.hce-explorer-tabs a.hce-explorer-tab:focus-visible {
+    outline: 2px solid var(--hce-violet);
+    outline-offset: 2px;
+}
+
+.hce-tab-title {
+
+    font-size: 16px;
+
+    font-weight: 750;
+
+}
+
+.hce-tab-description {
+
+    font-size: 12px;
+
+    margin-top: 4px;
+
+    opacity: .85;
+
+}
+
+.hce-explorer-tabs .hce-explorer-tab-active {
+
+    color: white;
+
+    background: var(--hce-violet);
+
+    border-color: var(--hce-violet);
+
+    transform: none;
+
+}
+
+@media (max-width: 650px) {
+
+    .hce-explorer-tabs {
+
+        gap: 5px;
+
+    }
+
+    .hce-explorer-tabs .hce-explorer-tab {
+
+        flex-basis: 100%;
+
+        padding: 12px 15px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-explorer-tabs a.hce-explorer-tab {
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* HCE MICROINTERACTIONS 123.3 */
+
+
+/* Smooth interactive controls */
+
+body:not(.hce-home) :is(
+    button,
+    input[type="submit"],
+    .button,
+    .btn,
+    .chip,
+    .gene-chip,
+    .gene-link,
+    .hce-explorer-tab,
+    .section-navigation a
+) {
+    transition:
+        background-color 180ms ease,
+        color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 200ms ease,
+        transform 180ms cubic-bezier(.2,.68,.25,1);
+}
+
+
+/* Buttons and navigation chips */
+
+@media (hover: hover) and
+       (prefers-reduced-motion: no-preference) {
+
+    body:not(.hce-home) :is(
+        button,
+        input[type="submit"],
+        .button,
+        .btn,
+        .chip,
+        .gene-chip,
+        .gene-link,
+        .section-navigation a
+    ):not(:disabled):not([aria-disabled="true"]):hover {
+
+        transform: translateY(-2px);
+
+        box-shadow: 0 5px 16px
+            rgba(42, 32, 56, .12);
+
+    }
+
+
+    /* Move decorative icons only */
+
+    body:not(.hce-home) :is(
+        button,
+        .button,
+        .btn,
+        .hce-explorer-tab
+    ) :is(.icon, [data-icon]) {
+
+        transition: transform 180ms ease;
+
+    }
+
+    body:not(.hce-home) :is(
+        button,
+        .button,
+        .btn,
+        .hce-explorer-tab
+    ):not(:disabled):hover :is(.icon, [data-icon]) {
+
+        transform: translateX(3px);
+
+    }
+
+}
+
+
+/* Press feedback */
+
+@media (prefers-reduced-motion: no-preference) {
+
+    body:not(.hce-home) :is(
+        button,
+        input[type="submit"],
+        .button,
+        .btn,
+        .chip,
+        .gene-chip,
+        .hce-explorer-tab
+    ):not(:disabled):not([aria-disabled="true"]):active {
+
+        transform: scale(.98);
+
+        box-shadow: none;
+
+    }
+
+}
+
+
+/* Smooth form field interaction */
+
+body:not(.hce-home) :is(
+    select,
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
+    textarea
+) {
+
+    transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+
+}
+
+body:not(.hce-home) :is(
+    select,
+    input[type="text"],
+    input[type="search"],
+    input[type="number"],
+    textarea
+):focus {
+
+    border-color: #9175A8;
+
+    box-shadow: 0 0 0 3px
+        rgba(145, 117, 168, .15);
+
+}
+
+
+/* Accessible keyboard navigation */
+
+body:not(.hce-home) :is(
+    a,
+    button,
+    input,
+    select,
+    textarea
+):focus-visible {
+
+    outline: 2px solid #675078;
+
+    outline-offset: 3px;
+
+}
+
+
+/* Preserve reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:not(.hce-home) :is(
+        button,
+        input,
+        select,
+        textarea,
+        .button,
+        .btn,
+        .chip,
+        .gene-chip,
+        .gene-link,
+        .hce-explorer-tab,
+        .section-navigation a,
+        .icon,
+        [data-icon]
+    ) {
+
+        transition: none !important;
+
+        transform: none !important;
+
+    }
+
+}
+
+
+/* HCE RESULT TRANSITIONS 123.4 */
+
+#hce-update-status {
+
+    position: fixed;
+
+    right: 25px;
+    bottom: 25px;
+
+    z-index: 10000;
+
+    min-width: 195px;
+
+    max-width: calc(100vw - 40px);
+
+    padding: 14px 18px;
+
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .96);
+
+    border: 1px solid #DED4E6;
+
+    box-shadow: 0 8px 30px #2A20381A;
+
+    color: #675078;
+
+    font-size: 13px;
+
+    font-weight: 650;
+
+    box-sizing: border-box;
+
+    pointer-events: none;
+
+}
+
+#hce-update-status[hidden] {
+    display: none !important;
+}
+
+.hce-update-track {
+
+    height: 3px;
+
+    margin-top: 10px;
+
+    background: #E9E1EF;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.hce-update-bar {
+
+    width: 40%;
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: #675078;
+
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+
+    #hce-update-status:not([hidden]) {
+
+        animation: hce-update-enter 180ms ease-out both;
+
+    }
+
+    #hce-update-status:not([hidden]) .hce-update-bar {
+
+        animation: hce-update-progress 850ms ease-in-out infinite;
+
+    }
+
+}
+
+@keyframes hce-update-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes hce-update-progress {
+
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(250%);
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    #hce-update-status {
+
+        right: 15px;
+        bottom: 15px;
+
+    }
+
+}
+
+
+/* HCE SEARCH RESULTS 124.5.2 */
+
+body:has(#hce-global-nav[data-hce-page="/search"]) {
+
+    --results-gutter: max(24px, calc((100% - 1450px) / 2));
+
+    margin: 0;
+
+}
+
+
+/* Content layout */
+
+body:has(#hce-global-nav[data-hce-page="/search"]) > main {
+
+    width: min(1450px, 94%);
+
+    margin: 24px auto 55px;
+
+    box-sizing: border-box;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+> :is(h1,h2,h3,p,section,article,form,ul,ol,hr) {
+
+    margin-left: var(--results-gutter);
+
+    margin-right: var(--results-gutter);
+
+}
+
+
+/* Typography */
+
+body:has(#hce-global-nav[data-hce-page="/search"]) h1 {
+
+    font-family: "Instrument Serif", Georgia, serif !important;
+
+    font-size: clamp(34px, 4vw, 52px);
+
+    font-weight: 400;
+
+    color: #2A2038;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"]) h2 {
+
+    font-size: 25px;
+
+    color: #2A2038;
+
+    margin-top: 28px;
+
+}
+
+
+/* Scientific cards */
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(.panel,.card,.metric,.stat-card,.gene-profile,.protein-card) {
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E4DDE6;
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    box-shadow: 0 5px 20px #2A203808;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(.metric,.stat-card) strong {
+
+    color: #675078;
+
+    font-size: 34px;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+
+/* Modern tables */
+
+body:has(#hce-global-nav[data-hce-page="/search"]) table {
+
+    width: 100%;
+
+    background: #FFFFFF;
+
+    border: 1px solid #E4DDE6;
+
+    border-radius: 12px;
+
+    border-collapse: separate;
+
+    border-spacing: 0;
+
+    box-shadow: 0 4px 18px #2A203808;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"]) > table {
+
+    width: calc(100% - 2 * var(--results-gutter));
+
+    margin: 18px var(--results-gutter) 28px;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(th,td) {
+
+    padding: 13px 15px;
+
+    border: 0;
+
+    border-bottom: 1px solid #EEE8F2;
+
+    text-align: left;
+
+    vertical-align: top;
+
+    overflow-wrap: anywhere;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"]) th {
+
+    background-color: #EEE8F2;
+
+    color: #2A2038;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+thead tr:first-child th:first-child {
+
+    border-top-left-radius: 11px;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+thead tr:first-child th:last-child {
+
+    border-top-right-radius: 11px;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+tbody tr:hover {
+
+    background-color: #F8F5FA;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+tbody tr:last-child td {
+
+    border-bottom: 0;
+
+}
+
+
+/* Filters */
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(input[type="text"],input[type="search"],select) {
+
+    background: #FFFFFF;
+
+    border: 1px solid #CBBBD5;
+
+    border-radius: 9px;
+
+    padding: 11px 14px;
+
+    font: inherit;
+
+    color: #2A2038;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(button,input[type="submit"],.button,.btn):not(#hce-global-nav *) {
+
+    background-color: #675078;
+
+    color: #FFFFFF;
+
+    border: 1px solid #675078;
+
+    border-radius: 9px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+
+}
+
+
+/* Pagination */
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+.pagination {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 20px;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+.pagination a {
+
+    background: #FFFFFF;
+
+    border: 1px solid #DED4E6;
+
+    color: #675078;
+
+    padding: 9px 14px;
+
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    transition: background-color 180ms ease;
+
+}
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+.pagination a:hover {
+
+    background: #EEE8F2;
+
+}
+
+
+/* Plotly charts */
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+.plotly-graph-div {
+
+    max-width: 100%;
+
+    border-radius: 12px;
+
+}
+
+
+/* Preserve clinical classification colours */
+
+
+/* Responsive layout */
+
+body:has(#hce-global-nav[data-hce-page="/search"])
+:is(.table-wrap,.table-responsive,.table-scroll) {
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+}
+
+@media (max-width: 700px) {
+
+    body:has(#hce-global-nav[data-hce-page="/search"]) {
+
+        --results-gutter: 12px;
+
+    }
+
+    body:has(#hce-global-nav[data-hce-page="/search"])
+    :is(th,td) {
+
+        padding: 9px;
+
+        font-size: 12px;
+
+    }
+
+    body:has(#hce-global-nav[data-hce-page="/search"])
+    :is(.panel,.card,.metric,.stat-card) {
+
+        padding: 14px;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body:has(#hce-global-nav[data-hce-page="/search"])
+    .pagination a {
+
+        transition: none;
+
+    }
+
+}
+
+
+/* HCE RESULTS DASHBOARD 124.5.3 */
+
+.hce-results {
+    color: #2A2038;
+    width: min(1450px, 94%);
+    margin: 24px auto 55px;
+}
+
+.hce-results .results-heading {
+    margin-bottom: 25px;
+}
+
+.hce-results .results-back {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #675078;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.hce-results .results-eyebrow {
+    color: #675078;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.hce-results h1 {
+    margin: 8px 0 12px;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(35px, 4vw, 54px);
+    font-weight: 400;
+}
+
+.hce-results h2 {
+    margin: 0 0 16px;
+    color: #2A2038;
+}
+
+.hce-results h3 {
+    font-size: 18px;
+    line-height: 1.45;
+    color: #2A2038;
+}
+
+.hce-results p {
+    color: #716978;
+    line-height: 1.7;
+}
+
+.hce-results .results-metrics {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(180px, 1fr)
+    );
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.hce-results .metric {
+    min-width: 0;
+}
+
+.hce-results .metric strong {
+    display: block;
+    font-size: 38px;
+    color: #675078;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.hce-results .metric span {
+    font-size: 13px;
+    color: #716978;
+}
+
+.hce-results .results-section {
+    min-width: 0;
+    background: white;
+    border: 1px solid #E4DDE6;
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 25px #2A203809;
+}
+
+.hce-results .results-private {
+    border-top: 3px solid #675078;
+}
+
+.hce-results .results-explorer-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(220px, 1fr)
+    );
+    gap: 12px;
+}
+
+.hce-results a.results-explorer-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    color: #675078;
+    text-decoration: none;
+    transition:
+        background-color 180ms ease,
+        transform 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.hce-results .results-explorer-card strong,
+.hce-results .results-explorer-card small {
+    display: block;
+}
+
+.hce-results .results-explorer-card small {
+    color: #716978;
+    margin-top: 5px;
+    font-size: 12px;
+}
+
+.hce-results .results-explorer-card:hover {
+    background: #F4EFF7;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px #2A203812;
+}
+
+.hce-results .results-arrow {
+    font-size: 26px;
+    transition: transform 180ms ease;
+}
+
+.hce-results .results-explorer-card:hover .results-arrow {
+    transform: translateX(4px);
+}
+
+.hce-results .table-wrap {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.hce-results .results-evidence-table {
+    min-width: 850px;
+}
+
+.hce-results .results-profile-table th {
+    width: 30%;
+}
+
+.hce-results .results-identifier {
+    font-family: "IBM Plex Mono", monospace;
+    overflow-wrap: anywhere;
+    font-size: 12px;
+}
+
+.hce-results .results-protein-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(100%, 320px), 1fr)
+    );
+    gap: 16px;
+}
+
+.hce-results .protein-card {
+    min-width: 0;
+}
+
+.hce-results .protein-card details {
+    margin: 18px 0;
+    border: 1px solid #E4DDE6;
+    border-radius: 9px;
+    padding: 12px;
+}
+
+.hce-results .protein-card summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: #675078;
+}
+
+.hce-results .results-protein-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.hce-results .results-protein-meta span {
+    background: #EEE8F2;
+    color: #675078;
+    padding: 5px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+}
+
+.hce-results .results-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.hce-results a.results-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #EEE8F2;
+    color: #675078;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+    transition: background-color 180ms, color 180ms;
+}
+
+.hce-results a.results-action:hover {
+    background: #675078;
+    color: white;
+}
+
+.hce-results .results-external {
+    color: #675078;
+    font-size: 12px;
+}
+
+.hce-results .results-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.hce-results .results-filter input[type="search"] {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.hce-results .results-notice {
+    background: #F4EFF7;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.hce-results .pagination {
+    justify-content: center;
+    font-size: 13px;
+    padding: 12px 0;
+}
+
+.hce-results .results-footer {
+    text-align: center;
+    color: #716978;
+    font-size: 12px;
+    padding: 24px 12px;
+}
+
+@media (max-width: 700px) {
+
+    .hce-results .results-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .hce-results .results-section {
+        padding: 15px;
+    }
+
+    .hce-results .metric strong {
+        font-size: 28px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-results .results-explorer-card,
+    .hce-results .results-arrow,
+    .hce-results .results-action {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+
+
+/* HCE SCIENTIFIC ICONS 124.5.4 */
+
+.hce-results .results-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    color: #675078;
+    background: #EEE8F2;
+    transition: transform 200ms ease,
+                background-color 200ms ease;
+}
+
+.hce-results .results-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.hce-results .results-explorer-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.hce-results .results-explorer-card:hover .results-icon {
+    transform: translateY(-2px) scale(1.06);
+    background: #E2D5EA;
+}
+
+.hce-results .results-explorer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1000px) {
+    .hce-results .results-explorer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+    .hce-results .results-explorer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hce-results .results-icon {
+        transition: none;
+        transform: none !important;
+    }
+}
+
+
+/* HCE COMPACT NAVIGATION 124.6.2 */
+
+#hce-global-nav.hce-compact {
+
+    padding: 12px 5% 8px !important;
+    line-height: 1.4;
+    background: #2A2038 !important;
+    border-bottom: 2px solid #E2BE78 !important;
+
+}
+
+#hce-global-nav.hce-compact .hce-top {
+
+    margin: 0 0 9px !important;
+    padding: 0 !important;
+    gap: 10px;
+
+}
+
+#hce-global-nav.hce-compact a.hce-brand {
+
+    font-size: 20px;
+    line-height: 1.3;
+
+}
+
+#hce-global-nav.hce-compact .hce-top-meta {
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    min-width: 0;
+    max-width: 100%;
+
+}
+
+
+/* Selected scientific reference */
+
+#hce-global-nav.hce-compact .hce-context {
+
+    display: inline-flex !important;
+    align-items: center;
+    gap: 7px;
+
+    margin: 0 !important;
+    padding: 5px 10px !important;
+
+    background: #FFFFFF0B;
+    color: #E2BE78 !important;
+    border: 1px solid #E2BE7840;
+
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+
+    max-width: 100%;
+    overflow-wrap: anywhere;
+
+}
+
+#hce-global-nav.hce-compact .hce-context svg {
+
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+
+}
+
+#hce-global-nav.hce-compact .hce-mode {
+
+    padding: 5px 10px !important;
+    margin: 0 !important;
+    font-size: 11px;
+
+}
+
+
+/* Main scientific navigation */
+
+#hce-global-nav.hce-compact .hce-public-links {
+
+    gap: 4px;
+    margin: 0 !important;
+    padding: 0 !important;
+
+}
+
+#hce-global-nav.hce-compact a.hce-link {
+
+    width: auto !important;
+    padding: 7px 11px !important;
+    font-size: 13px;
+    flex: 0 1 auto !important;
+    white-space: nowrap;
+
+}
+
+#hce-global-nav.hce-compact a.hce-active {
+
+    background: #E2BE78 !important;
+    color: #2A2038 !important;
+    font-weight: 650;
+
+}
+
+
+/* Private research and support on one row */
+
+#hce-global-nav.hce-compact .hce-bottom {
+
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    width: 100%;
+    gap: 5px 16px;
+
+    margin-top: 6px !important;
+    padding-top: 5px !important;
+
+    border-top: 1px solid #FFFFFF20;
+
+}
+
+#hce-global-nav.hce-compact .hce-private-links,
+#hce-global-nav.hce-compact .hce-support-links {
+
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+
+    width: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    gap: 3px;
+
+}
+
+#hce-global-nav.hce-compact .hce-support-links {
+
+    margin-left: auto !important;
+
+}
+
+#hce-global-nav.hce-compact .hce-label {
+
+    color: #E2BE78 !important;
+    font-size: 10px;
+    letter-spacing: .9px;
+
+    padding: 4px 8px !important;
+
+}
+
+#hce-global-nav.hce-compact .hce-bottom a.hce-link {
+
+    font-size: 12px;
+    padding: 6px 9px !important;
+
+}
+
+
+/* Accessible keyboard navigation */
+
+#hce-global-nav.hce-compact a:focus-visible {
+
+    outline: 2px solid #E2BE78 !important;
+    outline-offset: 3px;
+
+}
+
+
+/* Responsive wrapping */
+
+@media (max-width: 700px) {
+
+    #hce-global-nav.hce-compact {
+
+        padding: 12px !important;
+
+    }
+
+    #hce-global-nav.hce-compact a.hce-brand {
+
+        font-size: 18px;
+        max-width: 100%;
+
+    }
+
+    #hce-global-nav.hce-compact .hce-top-meta {
+
+        justify-content: flex-start;
+
+    }
+
+    #hce-global-nav.hce-compact .hce-public-links {
+
+        gap: 4px;
+
+    }
+
+    #hce-global-nav.hce-compact a.hce-link {
+
+        font-size: 12px;
+        padding: 7px 9px !important;
+
+    }
+
+    #hce-global-nav.hce-compact .hce-support-links {
+
+        margin-left: 0 !important;
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    #hce-global-nav.hce-compact a.hce-link {
+
+        transition: none !important;
+        transform: none !important;
+
+    }
+
+}
+
+
+/* HCE GENE PROFILE PREMIUM 124.8.2 */
+
+.hce-gene-profile .panel {
+    animation: none;
+}
+
+.hce-gene-profile .science-eyebrow {
+    color: #675078;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+}
+
+.hce-gene-profile .science-identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 28px 0 20px;
+}
+
+.hce-gene-profile .science-identity h1 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 400;
+    color: #2A2038;
+    margin: 0;
+    line-height: 1.1;
+}
+
+.hce-gene-profile .science-identity p {
+    color: #716978;
+    margin: 8px 0 0;
+}
+
+.hce-gene-profile .science-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    background: #EEE8F2;
+    color: #675078;
+    border-radius: 11px;
+    transition: transform 200ms ease;
+}
+
+.hce-gene-profile .science-icon::before {
+    content: "";
+    width: 23px;
+    height: 23px;
+    background: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+
+.hce-gene-profile .science-icon-large {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+    border-radius: 16px;
+}
+
+.hce-gene-profile .science-icon-large::before {
+    width: 38px;
+    height: 38px;
+}
+
+.hce-gene-profile .science-reference-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    border-top: 1px solid #E4DDE6;
+    padding-top: 18px;
+    margin-bottom: 20px;
+}
+
+.hce-gene-profile .science-reference-item {
+    background: #F7F4F8;
+    border-radius: 10px;
+    padding: 13px 16px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.hce-gene-profile .science-reference-item small {
+    display: block;
+    font-size: 11px;
+    color: #716978;
+}
+
+.hce-gene-profile .science-reference-item strong {
+    color: #675078;
+    font-size: 18px;
+}
+
+.hce-gene-profile .science-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.hce-gene-profile a.science-action {
+    display: inline-flex;
+    align-items: center;
+    padding: 11px 16px;
+    border-radius: 9px;
+    background: #EEE8F2;
+    color: #675078;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 180ms ease;
+}
+
+.hce-gene-profile a.science-primary {
+    background: #675078;
+    color: white;
+}
+
+.hce-gene-profile a.science-primary:hover {
+    background: #2A2038;
+}
+
+.hce-gene-profile .metric {
+    position: relative;
+    padding: 20px;
+    border-radius: 15px;
+    min-width: 0;
+    transition: box-shadow 200ms ease,
+                border-color 200ms ease;
+}
+
+.hce-gene-profile .metric .science-icon {
+    margin-bottom: 13px;
+}
+
+.hce-gene-profile .metric strong {
+    color: #675078;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.25;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.hce-gene-profile .metric:hover {
+    box-shadow: 0 8px 25px #2A203812;
+    border-color: #CBBBD5;
+}
+
+.hce-gene-profile .metric:hover .science-icon,
+.hce-gene-profile .science-explorer-card:hover .science-icon {
+    transform: translateY(-3px);
+}
+
+.hce-gene-profile .science-explorers {
+    margin: 30px 0;
+}
+
+.hce-gene-profile .science-explorer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.hce-gene-profile a.science-explorer-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    background: white;
+    border: 1px solid #E4DDE6;
+    border-radius: 14px;
+    padding: 17px;
+    color: #2A2038;
+    text-decoration: none;
+    box-shadow: 0 5px 20px #2A203808;
+    transition: transform 200ms ease,
+                box-shadow 200ms ease;
+}
+
+.hce-gene-profile .science-card-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.hce-gene-profile .science-card-text strong {
+    display: block;
+    font-size: 14px;
+}
+
+.hce-gene-profile .science-card-text small {
+    display: block;
+    margin-top: 4px;
+    color: #716978;
+    font-size: 12px;
+}
+
+.hce-gene-profile .science-arrow {
+    color: #675078;
+    font-size: 23px;
+}
+
+.hce-gene-profile a.science-explorer-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 9px 25px #2A203814;
+}
+
+
+/* Accessible counter values during animation */
+
+.hce-counter-accessible {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    clip-path: inset(50%) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+}
+
+
+@media (max-width: 1000px) {
+
+    .hce-gene-profile .science-explorer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .hce-gene-profile .science-explorer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hce-gene-profile .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hce-gene-profile .metric {
+        padding: 14px;
+    }
+
+    .hce-gene-profile .science-identity {
+        gap: 13px;
+    }
+
+    .hce-gene-profile .science-reference-item {
+        padding: 10px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-gene-profile .science-icon,
+    .hce-gene-profile .metric,
+    .hce-gene-profile .science-explorer-card,
+    .hce-gene-profile .science-action {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+
+.science-icon[data-icon="dna"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020%22%2F%3E%3Cpath%20d%3D%22M8%205l8%208M8%2011l8%208M8%2019l8-8%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020%22%2F%3E%3Cpath%20d%3D%22M8%205l8%208M8%2011l8%208M8%2019l8-8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="database"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="layers"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5z%22%2F%3E%3Cpath%20d%3D%22m3%2012%209%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5z%22%2F%3E%3Cpath%20d%3D%22m3%2012%209%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="shield"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207v6c0%205%209%209%209%209s9-4%209-9V7z%22%2F%3E%3Cpath%20d%3D%22m8%2012%203%203%205-6%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%203%207v6c0%205%209%209%209%209s9-4%209-9V7z%22%2F%3E%3Cpath%20d%3D%22m8%2012%203%203%205-6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="network"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2220%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m6%206%204%204m4%200%204-4M6%2018l4-4m4%200%204%204%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%224%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%224%22%20cy%3D%2220%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m6%206%204%204m4%200%204-4M6%2018l4-4m4%200%204%204%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="mapping"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18m-5-5%205%205-5%205M21%2017H3m5-5-5%205%205%205%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18m-5-5%205%205-5%205M21%2017H3m5-5-5%205%205%205%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="cube"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8l9-5z%22%2F%3E%3Cpath%20d%3D%22m3%208%209%205%209-5M12%2013v8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.science-icon[data-icon="research"]::before {
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v7l-6%209a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2l-6-9V3M7%2015h10%22%2F%3E%3C%2Fsvg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v7l-6%209a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2l-6-9V3M7%2015h10%22%2F%3E%3C%2Fsvg%3E");
+}
+
+
+
+/* HCE CONTEXT LINK CLEANUP 124.8.3 */
+
+.hce-gene-profile a.science-primary,
+.hce-gene-profile a.science-primary:visited,
+.hce-gene-profile a.science-primary:hover,
+.hce-gene-profile a.science-primary:focus-visible {
+
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background-color: #675078 !important;
+    text-decoration: none !important;
+
+}
+
+.hce-gene-profile a.science-primary:hover {
+
+    background-color: #2A2038 !important;
+
+}
+
+.hce-gene-profile a.science-primary:focus-visible {
+
+    outline: 2px solid #675078;
+    outline-offset: 3px;
+
+}
+
+
+/* HCE GENOME PREMIUM 124.8.4 */
+
+.hce-genome .genome-identity {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.hce-genome .genome-eyebrow {
+    color: #675078;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.hce-genome .genome-identity h2 {
+    font-family: "Instrument Serif", Georgia, serif;
+    color: #2A2038;
+    font-size: clamp(36px, 4vw, 50px);
+    font-weight: 400;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.hce-genome .genome-identity p {
+    margin: 7px 0 0;
+    color: #716978;
+    font-size: 13px;
+}
+
+.hce-genome .genome-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    background: #EEE8F2;
+    color: #675078;
+    border-radius: 11px;
+    transition: transform 200ms ease;
+}
+
+.hce-genome .genome-icon::before {
+    content: "";
+    width: 23px;
+    height: 23px;
+    background: currentColor;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+}
+
+.hce-genome .genome-icon-large {
+    width: 68px;
+    height: 68px;
+    flex-basis: 68px;
+    border-radius: 16px;
+}
+
+.hce-genome .genome-icon-large::before {
+    width: 38px;
+    height: 38px;
+}
+
+.hce-genome .genome-reference {
+    padding: 24px;
+}
+
+.hce-genome .genome-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 20px 0;
+}
+
+.hce-genome .genome-actions a,
+.hce-genome .genome-actions a:visited {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 13px;
+    background: #EEE8F2;
+    border: 1px solid #E4DDE6;
+    border-radius: 8px;
+    color: #675078 !important;
+    -webkit-text-fill-color: #675078 !important;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background-color 200ms ease;
+}
+
+.hce-genome .genome-actions a:hover {
+    background: #E4D9EB;
+}
+
+.hce-genome .genome-reference-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #E4DDE6;
+}
+
+.hce-genome .genome-reference-item {
+    background: #F7F4F8;
+    border-radius: 10px;
+    padding: 13px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.hce-genome .genome-reference-item small {
+    display: block;
+    font-size: 11px;
+    color: #716978;
+    margin-bottom: 4px;
+}
+
+.hce-genome .genome-reference-item strong {
+    font-size: 14px;
+    color: #675078;
+}
+
+.hce-genome .genome-provenance {
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+    font-size: 11px;
+}
+
+.hce-genome .metric {
+    min-width: 0;
+    padding: 20px;
+    border-radius: 15px;
+    transition: box-shadow 200ms ease,
+                border-color 200ms ease;
+}
+
+.hce-genome .metric .genome-icon {
+    margin-bottom: 12px;
+}
+
+.hce-genome .metric strong {
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25;
+    color: #675078;
+    overflow-wrap: anywhere;
+}
+
+.hce-genome .metric:hover {
+    border-color: #CBBBD5;
+    box-shadow: 0 8px 25px #2A203812;
+}
+
+.hce-genome .metric:hover .genome-icon {
+    transform: translateY(-3px);
+}
+
+.hce-genome button.primary {
+    background: #675078 !important;
+    color: white !important;
+    -webkit-text-fill-color: white !important;
+}
+
+@media (max-width: 650px) {
+
+    .hce-genome .genome-reference {
+        padding: 16px;
+    }
+
+    .hce-genome .genome-reference-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .hce-genome .metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hce-genome .metric {
+        padding: 14px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-genome .genome-icon,
+    .hce-genome .metric,
+    .hce-genome .genome-actions a {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+
+.hce-genome .genome-icon[data-icon="dna"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020%22%2F%3E%3Cpath%20d%3D%22m7%206%2010%2010M7%2018%2017%208%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020%22%2F%3E%3Cpath%20d%3D%22m7%206%2010%2010M7%2018%2017%208%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="chromosome"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203c-5%205%205%206%206%209s-7%206-6%209%22%2F%3E%3Cpath%20d%3D%22M18%203c5%205-5%206-6%209s7%206%206%209%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203c-5%205%205%206%206%209s-7%206-6%209%22%2F%3E%3Cpath%20d%3D%22M18%203c5%205-5%206-6%209s7%206%206%209%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="ruler"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%207v5m4-5v3m4-3v5m4-5v3%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%207v5m4-5v3m4-3v5m4-5v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="transcript"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2219%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M5%207v10M19%207v2c0%205-14%203-14%208%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%225%22%20cy%3D%225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%2219%22%20cy%3D%225%22%20r%3D%222%22%2F%3E%3Ccircle%20cx%3D%225%22%20cy%3D%2219%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22M5%207v10M19%207v2c0%205-14%203-14%208%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="exons"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h20%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%228%22%20width%3D%224%22%20height%3D%228%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="protein"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5z%22%2F%3E%3Cpath%20d%3D%22m3%2012%209%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5z%22%2F%3E%3Cpath%20d%3D%22m3%2012%209%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-genome .genome-icon[data-icon="research"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v7l-6%209a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2l-6-9V3M7%2015h10%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%203h6M10%203v7l-6%209a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2l-6-9V3M7%2015h10%22%2F%3E%3C%2Fsvg%3E");
+}
+
+
+/* HCE MOLECULAR PREMIUM 124.8.5 */
+
+.hce-mol-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 11px;
+    background: #EEE8F2;
+    color: #675078;
+    transition: transform 200ms ease;
+}
+
+.hce-mol-icon::before {
+    content: "";
+    width: 23px;
+    height: 23px;
+    background: currentColor;
+    mask-size: contain;
+    mask-position: center;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    -webkit-mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+}
+
+.hce-mol-metric {
+    min-width: 0;
+    border-radius: 15px !important;
+    transition: box-shadow 200ms ease,
+                border-color 200ms ease;
+}
+
+.hce-mol-metric > .hce-mol-icon {
+    display: flex;
+    margin-bottom: 12px;
+}
+
+.hce-mol-metric strong {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.hce-mol-metric:hover {
+    box-shadow: 0 8px 25px #2A203812;
+    border-color: #CBBBD5;
+}
+
+.hce-mol-metric:hover > .hce-mol-icon {
+    transform: translateY(-3px);
+}
+
+.hce-mol-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hce-mol-heading > .hce-mol-icon {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+}
+
+.hce-mol-heading > .hce-mol-icon::before {
+    width: 21px;
+    height: 21px;
+}
+
+a.hce-mol-source,
+a.hce-mol-source:visited {
+    display: inline-flex;
+    align-items: center;
+    background: #EEE8F2;
+    border: 1px solid #E4DDE6;
+    color: #675078 !important;
+    -webkit-text-fill-color: #675078 !important;
+    padding: 9px 14px;
+    border-radius: 9px;
+    font-weight: 650;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+a.hce-mol-source:hover {
+    background: #E4D9EB;
+}
+
+a.hce-mol-source:focus-visible {
+    outline: 2px solid #675078;
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+
+    .hce-mol-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hce-mol-icon,
+    .hce-mol-metric {
+        transition: none !important;
+        transform: none !important;
+    }
+
+}
+
+
+.hce-mol-icon[data-icon="dna"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020M8%206l8%208M8%2018l8-8%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204c12%200%204%2016%2016%2016M20%204C8%204%2016%2020%204%2020M8%206l8%208M8%2018l8-8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="layers"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5zM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205-9%205-9-5%209-5zM3%2012l9%205%209-5M3%2016l9%205%209-5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="database"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cellipse%20cx%3D%2212%22%20cy%3D%225%22%20rx%3D%228%22%20ry%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%205v14c0%204%2016%204%2016%200V5M4%2012c0%204%2016%204%2016%200%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="ruler"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%207v5m4-5v3m4-3v5m4-5v3%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%2218%22%20height%3D%2210%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%207v5m4-5v3m4-3v5m4-5v3%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="shield"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%207v6c0%205%208%208%208%208s8-3%208-8V7zM8%2012l3%203%205-6%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%203%204%207v6c0%205%208%208%208%208s8-3%208-8V7zM8%2012l3%203%205-6%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="book"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h6l3%203%203-3h6v16h-6l-3%202-3-2H3zM12%207v15%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%204h6l3%203%203-3h6v16h-6l-3%202-3-2H3zM12%207v15%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="target"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="cube"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8zM3%208l9%205%209-5M12%2013v8%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%203%209%205v8l-9%205-9-5V8zM3%208l9%205%209-5M12%2013v8%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="activity"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h5l3-8%204%2016%203-8h5%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M2%2012h5l3-8%204%2016%203-8h5%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="mapping"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18m-5-5%205%205-5%205M21%2017H3m5-5-5%205%205%205%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207h18m-5-5%205%205-5%205M21%2017H3m5-5-5%205%205%205%22%2F%3E%3C%2Fsvg%3E");
+}
+
+.hce-mol-icon[data-icon="fingerprint"]::before {
+-webkit-mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M8%2012a4%204%200%200%201%208%200M10%2017v-5a2%202%200%200%201%204%200v5%22%2F%3E%3C%2Fsvg%3E");
+mask-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.65%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M8%2012a4%204%200%200%201%208%200M10%2017v-5a2%202%200%200%201%204%200v5%22%2F%3E%3C%2Fsvg%3E");
+}

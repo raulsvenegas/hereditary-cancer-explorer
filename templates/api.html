@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>API | Hereditary Cancer Explorer</title>
+</head>
+<body>
+
+    {% include "navbar.html" %}
+
+    <h1>RESTful API Documentation</h1>
+
+    <p>
+        The Hereditary Cancer Explorer API provides
+        programmatic access to genetic variants,
+        protein information and database statistics.
+    </p>
+
+    <h2>Available Endpoints</h2>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Method</th>
+                <th>Endpoint</th>
+                <th>Description</th>
+                <th>Example</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>GET</td>
+                <td>/api/genes</td>
+                <td>Retrieve all available genes.</td>
+                <td>
+                    <a href="/api/genes" target="_blank">
+                        Try it
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>GET</td>
+                <td>/api/genes/{gene}</td>
+                <td>Retrieve variants and protein information.</td>
+                <td>
+                    <a href="/api/genes/BRCA1" target="_blank">
+                        Try BRCA1
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>GET</td>
+                <td>/api/statistics</td>
+                <td>Retrieve database statistics.</td>
+                <td>
+                    <a href="/api/statistics" target="_blank">
+                        Try it
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h2>Example JSON Response</h2>
+
+    {% raw %}
+    <pre>
+{
+    "count": 4,
+    "genes": [
+        "BRCA1",
+        "BRCA2",
+        "PALB2",
+        "TP53"
+    ]
+}
+    </pre>
+    {% endraw %}
+
+    <h2>Python Integration</h2>
+
+    <p>
+        Researchers can retrieve data directly from Python
+        using the requests library.
+    </p>
+
+    <pre>
+import requests
+
+url = "http://127.0.0.1:5000/api/genes/BRCA1"
+
+response = requests.get(url)
+
+data = response.json()
+
+print(data)
+    </pre>
+
+    <h2>HTTP Status Codes</h2>
+
+    <ul>
+        <li>200 - Successful request.</li>
+        <li>404 - Gene not found.</li>
+        <li>500 - Internal server error.</li>
+    </ul>
+
+    <h2>Data Access and Privacy</h2>
+
+    <p>
+        The API provides access to selected public genetic
+        and protein database records. No individual patient
+        information is provided through these endpoints.
+    </p>
+
+</body>
+</html>

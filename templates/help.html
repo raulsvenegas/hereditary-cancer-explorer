@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Help | Hereditary Cancer Explorer</title>
+</head>
+<body>
+
+        {% include "navbar.html" %}
+
+    <h1>Help and User Guide</h1>
+
+    <a href="/">Back to Home</a>
+
+    <h2>How to Search for a Gene</h2>
+
+    <ol>
+        <li>Go to the Home page.</li>
+        <li>Enter a gene symbol in the search field.</li>
+        <li>Click the Go button.</li>
+        <li>Explore the search results.</li>
+    </ol>
+
+    <h2>Example Searches</h2>
+
+    <ul>
+        <li><a href="/search?gene=BRCA1">BRCA1</a></li>
+        <li><a href="/search?gene=BRCA2">BRCA2</a></li>
+        <li><a href="/search?gene=PALB2">PALB2</a></li>
+        <li><a href="/search?gene=TP53">TP53</a></li>
+    </ul>
+
+    <h2>Understanding Search Results</h2>
+
+    <ul>
+        <li>
+            <strong>Gene:</strong>
+            Official gene symbol.
+        </li>
+
+        <li>
+            <strong>ClinVar ID:</strong>
+            Unique identifier of a genetic variant in ClinVar.
+        </li>
+
+        <li>
+            <strong>Variant Description:</strong>
+            Description of the genetic sequence alteration.
+        </li>
+
+        <li>
+            <strong>Clinical Significance:</strong>
+            Clinical classification reported in ClinVar.
+        </li>
+
+        <li>
+            <strong>UniProt Accession:</strong>
+            Unique protein database identifier.
+        </li>
+
+        <li>
+            <strong>Protein Name:</strong>
+            Name of the associated protein.
+        </li>
+    </ul>
+
+    <h2>Using Interactive Charts</h2>
+
+    <ul>
+        <li>Hover over chart elements to display values.</li>
+        <li>Use the available toolbar to explore the chart.</li>
+        <li>Click the camera icon to download the chart.</li>
+    </ul>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>Why are there no results for my gene?</h3>
+
+    <p>
+        The requested gene may not currently be included
+        in the database. Check the gene symbol and try again.
+    </p>
+
+    <h3>Does this database contain all known genetic variants?</h3>
+
+    <p>
+        No. The application currently contains a selected
+        subset of genetic variants and protein records.
+    </p>
+
+    <h3>Can I use this application for clinical diagnosis?</h3>
+
+    <p>
+        No. This application is intended for educational
+        and exploratory research purposes only.
+    </p>
+
+</body>
+</html>

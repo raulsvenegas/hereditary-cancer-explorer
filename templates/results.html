@@ -1,0 +1,651 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ gene }} | Hereditary Cancer Explorer</title>
+</head>
+
+<body>
+
+<main class="hce-results">
+
+    {% set root = request.script_root %}
+
+    <div class="results-heading">
+
+        <a class="results-back" href="{{ url_for('home') }}">
+            &#8249; Back to Home
+        </a>
+
+        <div class="results-eyebrow">
+            GENOMIC &amp; CLINICAL REFERENCE
+        </div>
+
+        <h1>{{ gene }} &mdash; Gene Explorer</h1>
+
+        <p>
+            Explore genomic references, protein information
+            and clinical variant evidence.
+        </p>
+
+    </div>
+
+
+    <!-- SCIENTIFIC STATISTICS -->
+
+    {% if profile %}
+
+    <div class="results-metrics">
+
+        <div class="metric">
+            <strong>{{ proteins | length }}</strong>
+            <span>Protein references</span>
+        </div>
+
+        <div class="metric">
+            <strong>{{ profile.chromosome }}</strong>
+            <span>Chromosome</span>
+        </div>
+
+        {% if study_mode %}
+
+        <div class="metric">
+            <strong>{{ study_variants | length }}</strong>
+            <span>Study references</span>
+        </div>
+
+        {% endif %}
+
+        {% if show_public %}
+
+        <div class="metric">
+            <strong>{{ "{:,}".format(public_total) }}</strong>
+            <span>Matching public records</span>
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- CONTEXTUAL EXPLORER LINKS -->
+
+    <section class="results-section">
+
+        <h2>Explore {{ gene }}</h2>
+
+        {% set explorers = [
+            ("Gene Profile", "/science", "Gene-level evidence"),
+            ("Genome Explorer", "/genome", "Transcripts and exons"),
+            ("Protein Explorer", "/protein", "Domains and features"),
+            ("Coordinate Mapper", "/coordinates", "Reference mappings"),
+            ("Molecular 3D", "/molecular", "Structural models"),
+            ("Disease Network", "/diseases", "Gene-disease evidence")
+        ] %}
+
+        <div class="results-explorer-grid">
+
+            {% for title, path, description in explorers %}
+
+            <a class="results-explorer-card card"
+               href="{{ root }}{{ path }}?gene={{ gene | urlencode }}">
+
+                
+<span class="results-icon" aria-hidden="true">
+
+<svg viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="1.6"
+     stroke-linecap="round" stroke-linejoin="round">
+
+{% if title == "Gene Profile" %}
+
+<path d="M4 4c12 0 4 16 16 16M20 4C8 4 16 20 4 20"/>
+<path d="M8 5l8 8M8 11l8 8M8 19l8-8"/>
+
+{% elif title == "Genome Explorer" %}
+
+<rect x="3" y="9" width="5" height="6" rx="1"/>
+<rect x="10" y="9" width="4" height="6" rx="1"/>
+<rect x="16" y="9" width="5" height="6" rx="1"/>
+<path d="M8 12h2m4 0h2"/>
+
+{% elif title == "Protein Explorer" %}
+
+<path d="m12 3 9 5-9 5-9-5 9-5z"/>
+<path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+
+{% elif title == "Coordinate Mapper" %}
+
+<path d="M3 7h18m-5-5 5 5-5 5"/>
+<path d="M21 17H3m5-5-5 5 5 5"/>
+
+{% elif title == "Molecular 3D" %}
+
+<path d="m12 3 9 5v8l-9 5-9-5V8l9-5z"/>
+<path d="m3 8 9 5 9-5M12 13v8"/>
+
+{% elif title == "Disease Network" %}
+
+<circle cx="12" cy="12" r="3"/>
+<circle cx="4" cy="4" r="2"/>
+<circle cx="20" cy="4" r="2"/>
+<circle cx="4" cy="20" r="2"/>
+<circle cx="20" cy="20" r="2"/>
+<path d="m5.5 5.5 4.5 4.5m4 0 4.5-4.5"/>
+<path d="m5.5 18.5 4.5-4.5m4 0 4.5 4.5"/>
+
+{% endif %}
+
+</svg>
+</span>
+<div>
+                    <strong>{{ title }}</strong>
+                    <small>{{ description }}</small>
+                </div>
+
+                <span class="results-arrow"
+                      aria-hidden="true">&#8250;</span>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- GENE PROFILE -->
+
+    <section class="results-section">
+
+        <h2>Gene Profile</h2>
+
+        {% if profile %}
+
+        <div class="table-wrap">
+
+            <table class="results-profile-table">
+
+                <tbody>
+
+                    <tr>
+                        <th scope="row">Gene Symbol</th>
+                        <td>{{ profile.gene_symbol }}</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Official Gene Name</th>
+                        <td>{{ profile.official_gene_name }}</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Chromosome</th>
+                        <td>{{ profile.chromosome }}</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">HGNC Identifier</th>
+                        <td>
+                            <a href="{{ profile.hgnc_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                {{ profile.hgnc_id }}
+                            </a>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Research Topic</th>
+                        <td>{{ profile.research_topic }}</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <p>No public gene profile available.</p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- PRIVATE RESEARCH STUDY -->
+
+    {% if study_mode %}
+
+    <section class="results-section results-private">
+
+        <div class="results-eyebrow">
+            PRIVATE RESEARCH
+        </div>
+
+        <h2>Research Study Variants</h2>
+
+        <p>
+            Variants investigated in the original
+            hereditary cancer research study.
+        </p>
+
+        {% if study_variants %}
+
+        <div class="table-wrap">
+
+            <table class="results-evidence-table">
+
+                <thead>
+
+                    <tr>
+                        <th>HGVS Reference</th>
+                        <th>Molecular Consequence</th>
+                        <th>ClinVar Classification</th>
+                        <th>Franklin Classification</th>
+                        <th>Resolution Status</th>
+                        <th>Genomic Figure</th>
+                        <th>Details</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in study_variants %}
+
+                    <tr>
+
+                        <td class="results-identifier">
+
+                            <a href="{{ url_for(
+                                'variant_profile',
+                                hgvs=row.study_hgvs
+                            ) }}">
+                                {{ row.study_hgvs }}
+                            </a>
+
+                        </td>
+
+                        <td>
+                            {{ row.molecular_consequence
+                               or "Not available" }}
+                        </td>
+
+                        <td>
+                            {{ row.clinvar_classification
+                               or "Not available" }}
+                        </td>
+
+                        <td>
+                            {{ row.franklin_classification
+                               or "Not available" }}
+                        </td>
+
+                        <td>{{ row.resolution_status }}</td>
+
+                        <td>
+
+                            {% if row.has_genomic_image %}
+                                Available
+                            {% else %}
+                                Not available
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a class="results-action"
+                               href="{{ url_for(
+                                   'variant_profile',
+                                   hgvs=row.study_hgvs
+                               ) }}">
+                                View Variant &#8250;
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% if study_graph %}
+
+            <h3>Study Variant Analysis</h3>
+
+            {{ study_graph | safe }}
+
+        {% endif %}
+
+        {% else %}
+
+        <p>No resolved study references available for this gene.</p>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- PROTEIN INFORMATION -->
+
+    {% if proteins %}
+
+    <section class="results-section">
+
+        <div class="results-eyebrow">
+            MOLECULAR REFERENCE CATALOGUE
+        </div>
+
+        <h2>Protein Information &mdash; UniProt</h2>
+
+        <div class="results-protein-grid">
+
+            {% for protein in proteins %}
+
+            <article class="protein-card">
+
+                <div class="results-identifier">
+                    {{ protein.uniprot_accession }}
+                </div>
+
+                <h3>{{ protein.protein_name }}</h3>
+
+                <p>
+                    {{ protein.protein_length or "Not available" }}
+                    amino acids
+                </p>
+
+                <div class="results-protein-meta">
+
+                    <span>{{ protein.organism }}</span>
+
+                    <span>
+                        Reviewed:
+                        {{ "Yes" if protein.reviewed else "No" }}
+                    </span>
+
+                </div>
+
+                <div class="results-actions">
+
+                    <a class="results-action"
+                       href="{{ root }}/protein?gene={{ gene | urlencode }}&amp;accession={{ protein.uniprot_accession | urlencode }}">
+                        Protein Explorer &#8250;
+                    </a>
+
+                    <a class="results-action"
+                       href="{{ root }}/molecular?gene={{ gene | urlencode }}&amp;accession={{ protein.uniprot_accession | urlencode }}">
+                        Molecular 3D &#8250;
+                    </a>
+
+                </div>
+
+                <details>
+
+                    <summary>Biological function</summary>
+
+                    <p>
+                        {{ protein.protein_function
+                           or "Not available" }}
+                    </p>
+
+                </details>
+
+                <a class="results-external"
+                   href="{{ protein.source_url }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    View UniProt reference &#8599;
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- PUBLIC CLINVAR EVIDENCE -->
+
+    {% if profile %}
+
+    <section class="results-section">
+
+        <div class="results-eyebrow">
+            PUBLIC CLINICAL EVIDENCE
+        </div>
+
+        <h2>Explore Additional ClinVar Variants</h2>
+
+        <p>
+            Search publicly available genetic variants
+            associated with {{ gene }}.
+        </p>
+
+        <form action="{{ url_for('search') }}"
+              method="GET"
+              class="results-filter">
+
+            <input type="hidden" name="gene" value="{{ gene }}">
+
+            <input type="hidden" name="public" value="1">
+
+            <input type="search"
+                   name="q"
+                   value="{{ query }}"
+                   aria-label="Search ClinVar variants"
+                   placeholder="Search by HGVS or ClinVar ID">
+
+            <button type="submit">Search ClinVar</button>
+
+        </form>
+
+        {% if not show_public %}
+
+        <div class="results-notice">
+
+            <p>
+                Additional public variants are loaded
+                only when requested.
+            </p>
+
+            <a class="results-action"
+               href="{{ url_for('search', gene=gene, public=1) }}">
+                Browse All Public Variants &#8250;
+            </a>
+
+        </div>
+
+        {% else %}
+
+        <p>
+            Matching public records:
+            {{ "{:,}".format(public_total) }}
+        </p>
+
+        {% if results %}
+
+        <div class="table-wrap">
+
+            <table class="results-evidence-table">
+
+                <thead>
+
+                    <tr>
+                        <th>ClinVar ID</th>
+                        <th>Variant Description</th>
+                        <th>Clinical Significance</th>
+                        <th>Molecular Consequence</th>
+                        <th>Associated Condition</th>
+                        <th>Franklin</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in results %}
+
+                    <tr>
+
+                        <td class="results-identifier">
+
+                            <a href="{{ row.source_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                {{ row.clinvar_variation_id }}
+                            </a>
+
+                        </td>
+
+                        <td>{{ row.variant_description }}</td>
+
+                        <td>{{ row.clinical_significance }}</td>
+
+                        <td>
+                            {{ row.molecular_consequence
+                               or "Not available" }}
+                        </td>
+
+                        <td>
+                            {{ row.associated_condition
+                               or "Not available" }}
+                        </td>
+
+                        <td>
+
+                            {% if row.franklin_url %}
+
+                            <a href="{{ row.franklin_url }}"
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Explore in Franklin &#8599;
+                            </a>
+
+                            {% else %}
+
+                            Not available
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- PAGINATION -->
+
+        <nav class="pagination"
+             aria-label="ClinVar result pages">
+
+            {% if page > 1 %}
+
+            <a href="{{ url_for(
+                'search',
+                gene=gene,
+                public=1,
+                q=query,
+                page=page-1
+            ) }}">
+                &#8249; Previous Page
+            </a>
+
+            {% endif %}
+
+            <span>Page {{ page }} of {{ total_pages }}</span>
+
+            {% if page < total_pages %}
+
+            <a href="{{ url_for(
+                'search',
+                gene=gene,
+                public=1,
+                q=query,
+                page=page+1
+            ) }}">
+                Next Page &#8250;
+            </a>
+
+            {% endif %}
+
+        </nav>
+
+        {% if graph %}
+
+            <h3>Public ClinVar Variant Analysis</h3>
+
+            {{ graph | safe }}
+
+        {% endif %}
+
+        {% else %}
+
+        <p>No matching public variants found.</p>
+
+        {% endif %}
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- PUBLIC API -->
+
+    <section class="results-section">
+
+        <h2>Programmatic Access</h2>
+
+        <p>
+            Retrieve the public reference information
+            associated with this gene.
+        </p>
+
+        <a class="results-action"
+           href="{{ url_for('api_gene', gene=gene) }}">
+            View Public Gene Data in JSON Format &#8250;
+        </a>
+
+    </section>
+
+    {% endif %}
+
+
+    <footer class="results-footer">
+
+        For educational and research purposes only.
+        Not intended for clinical diagnosis.
+
+    </footer>
+
+</main>
+
+</body>
+</html>

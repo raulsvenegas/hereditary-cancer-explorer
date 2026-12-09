@@ -1,0 +1,1355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>
+        Variant Profile |
+        {{ variant.gene_symbol or "Unresolved" }}
+    </title>
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .evidence-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .definitive, .concordant {
+            color: #166534;
+            background: #DCFCE7;
+        }
+
+        .strong {
+            color: #15803D;
+            background: #ECFDF5;
+        }
+
+        .moderate {
+            color: #1D4ED8;
+            background: #DBEAFE;
+        }
+
+        .supportive, .unknown {
+            color: #64748B;
+            background: #F1F5F9;
+        }
+
+        .limited {
+            color: #92400E;
+            background: #FEF3C7;
+        }
+
+        .disputed {
+            color: #C2410C;
+            background: #FFEDD5;
+        }
+
+        .refuted {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .scientific-note {
+            color: #475569;
+            font-size: 14px;
+            padding: 12px;
+            border-left: 4px solid #168C91;
+            background: #F8FAFC;
+        }
+
+        .section-navigation {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .section-navigation a {
+            padding: 10px 15px;
+            color: #123C4D;
+            background: #EAF4F4;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .section-navigation a:hover {
+            background: #CDE8E8;
+        }
+
+        section {
+            margin-bottom: 35px;
+        }
+
+        td, th {
+            vertical-align: top;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    {% include "navbar.html" %}
+
+    {% set evidence_classes = {
+        "Definitive": "definitive",
+        "Strong": "strong",
+        "Moderate": "moderate",
+        "Supportive": "supportive",
+        "Limited": "limited",
+        "Disputed": "disputed",
+        "Refuted": "refuted",
+        "No Known": "unknown"
+    } %}
+
+
+    {% macro evidence(value) %}
+
+        <span class="evidence-label {{ evidence_classes.get(
+            value, 'unknown'
+        ) }}">
+
+            {{ value or "Not available" }}
+
+        </span>
+
+    {% endmacro %}
+
+
+    {% macro display(value) %}
+
+        {% if value is none or value == "" %}
+            Not available
+        {% else %}
+            {{ value }}
+        {% endif %}
+
+    {% endmacro %}
+
+
+    <!-- VARIANT HEADER -->
+
+    {% if variant.gene_symbol %}
+
+        <a href="{{ url_for(
+            'search',
+            gene=variant.gene_symbol
+        ) }}">
+
+            Back to {{ variant.gene_symbol }}
+
+        </a>
+
+    {% else %}
+
+        <a href="{{ url_for('home') }}">
+            Back to Home
+        </a>
+
+    {% endif %}
+
+    <h1>
+        Variant Profile:
+        {{ variant.gene_symbol or "Unresolved" }}
+    </h1>
+
+    <h2>{{ variant.study_hgvs }}</h2>
+
+    <p>
+
+        <strong>Resolution Status:</strong>
+        {{ variant.resolution_status }}
+
+    </p>
+
+    {% if variant.resolution_status ==
+          "Pending transcript validation" %}
+
+        <p class="scientific-note">
+
+            The reference allele matches GRCh38.
+            Independent transcript equivalence
+            validation remains pending.
+
+        </p>
+
+    {% endif %}
+
+    {% if variant.resolution_status ==
+          "Manual review required" %}
+
+        <p class="scientific-note">
+
+            Further scientific review is required
+            before gene and variant identity
+            can be confirmed.
+
+        </p>
+
+    {% endif %}
+
+
+    <!-- INTERNAL NAVIGATION -->
+
+    <nav class="section-navigation">
+
+        <a href="#genomic">Overview</a>
+
+        <a href="#sequence">Genomics & NGS</a>
+
+        <a href="#classification">Classification</a>
+
+        <a href="#acmg">ACMG</a>
+
+        <a href="#diseases">OMIM</a>
+
+        <a href="#cancer">Cancer</a>
+
+        <a href="#clingen">ClinGen</a>
+
+        <a href="#population">gnomAD</a>
+
+        <a href="#resources">Resources</a>
+
+    </nav>
+
+    <hr>
+
+
+    <!-- GENOMIC INFORMATION -->
+
+    <section id="genomic">
+
+        <h2>Genomic Information</h2>
+
+        <table border="1" cellpadding="8">
+
+            {% for label, value in [
+                ("HGVS Reference", variant.study_hgvs),
+                ("Gene", variant.gene_symbol),
+                ("Genome Assembly", variant.genome_assembly),
+                ("Chromosome", variant.chromosome),
+                ("Genomic Position", variant.genomic_position),
+                ("Reference Allele", variant.reference_allele),
+                ("Alternative Allele", variant.alternative_allele),
+                ("Variant Category", variant.variant_category),
+                ("Molecular Consequence",
+                    (variant.molecular_consequence or "")
+                    | replace("_", " "))
+            ] %}
+
+                <tr>
+                    <th>{{ label }}</th>
+                    <td>{{ display(value) }}</td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </section>
+
+    <hr>
+
+
+    <!-- GENOMIC SEQUENCE AND NGS -->
+
+    <section id="sequence">
+
+        <h2>
+            Genomic Sequence &amp; NGS Visualization
+        </h2>
+
+        {% if variant.genome_assembly == "GRCh38"
+              and variant.chromosome
+              and variant.genomic_position %}
+
+            {% set chrom = variant.chromosome|string %}
+
+            {% if not chrom.startswith("chr") %}
+                {% set chrom = "chr" ~ chrom %}
+            {% endif %}
+
+            {% set region_start =
+                [1, variant.genomic_position - 50]|max %}
+
+            {% set region_end =
+                variant.genomic_position
+                + (variant.reference_allele or "")|length
+                + 50 %}
+
+            <p>
+
+                <a href="https://genome.ucsc.edu/cgi-bin/hgTracks?db=hg38&amp;position={{ chrom|urlencode }}%3A{{ region_start }}-{{ region_end }}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    Explore in UCSC Genome Browser
+
+                </a>
+
+            </p>
+
+        {% endif %}
+
+
+        {% if variant.has_genomic_image %}
+
+            <p>
+
+                GRCh38 reference sequence and
+                computed alternative sequence
+                with the genetic alteration highlighted.
+
+            </p>
+
+            <div style="overflow-x: auto;">
+
+                <img src="{{ url_for(
+                    'variant_image',
+                    hgvs=variant.study_hgvs
+                ) }}"
+
+                     alt="Genomic sequence visualization"
+
+                     loading="lazy"
+
+                     style="
+                         width: 100%;
+                         min-width: 900px;
+                         max-width: 1700px;
+                     ">
+
+            </div>
+
+            <p>
+
+                <a href="{{ url_for(
+                    'variant_image',
+                    hgvs=variant.study_hgvs,
+                    download=1
+                ) }}">
+
+                    Download Genomic Figure (SVG)
+
+                </a>
+
+            </p>
+
+        {% else %}
+
+            <p>
+                No genomic figure available
+                for this reference.
+            </p>
+
+        {% endif %}
+
+        <h3>Experimental NGS Alignment</h3>
+
+        <p>Experimental reads: Not available.</p>
+
+        <p class="scientific-note">
+
+            Reference-based sequence visualization
+            is not experimental NGS evidence.
+
+            Authorized sequencing alignment files
+            are required to display original reads
+            and evaluate experimental coverage.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- CLINICAL CLASSIFICATION -->
+
+    <section id="classification">
+
+        <h2>Clinical Variant Classification</h2>
+
+        <table border="1" cellpadding="8">
+
+            <thead>
+                <tr>
+                    <th>Source</th>
+                    <th>Classification</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>ClinVar</td>
+
+                    <td>
+                        {{ display(
+                            variant.clinvar_classification
+                        ) }}
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Franklin — Suggested ACMG</td>
+
+                    <td>
+                        {{ display(
+                            variant.franklin_classification
+                        ) }}
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <p class="scientific-note">
+
+            Source-specific classifications
+            are displayed independently.
+            They do not represent a new
+            clinical assessment.
+
+        </p>
+
+        <h3>ClinVar Associated Conditions</h3>
+
+        <p>
+
+            {{ variant.clinvar_conditions
+               or "No condition annotations available." }}
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- ACMG EVIDENCE -->
+
+    <section id="acmg">
+
+        <h2>ACMG Evidence Criteria</h2>
+
+        {% if acmg %}
+
+            <p>
+
+                <strong>
+                    Franklin Suggested Classification:
+                </strong>
+
+                {{ display(
+                    acmg.franklin_classification
+                ) }}
+
+            </p>
+
+            <p>
+
+                <strong>Annotation Source:</strong>
+
+                {{ display(acmg.annotation_source) }}
+
+            </p>
+
+            <p>
+
+                <strong>Identity Status:</strong>
+
+                {{ display(acmg.identity_status) }}
+
+            </p>
+
+            {% if acmg.acmg_criteria %}
+
+                <div class="table-container">
+
+                    <table border="1" cellpadding="8">
+
+                        <thead>
+                            <tr>
+                                <th>ACMG Code</th>
+                                <th>Applied Strength</th>
+                                <th>Evidence Category</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for criterion
+                                  in acmg.acmg_criteria %}
+
+                                {% set code =
+                                    criterion.get("code", "")
+                                    or "" %}
+
+                                {% set strength =
+                                    criterion.get("strength", "")
+                                    or "" %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+                                            {{ display(code) }}
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ display(strength) }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {% if code.startswith("P") %}
+
+                                            Pathogenic evidence
+
+                                        {% elif code.startswith("B") %}
+
+                                            Benign evidence
+
+                                        {% else %}
+
+                                            Other / unspecified
+
+                                        {% endif %}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    Detailed criteria not available.
+                </p>
+
+            {% endif %}
+
+            {% if "partial" in
+                  (acmg.annotation_source or "")|lower %}
+
+                <p class="scientific-note">
+
+                    This record contains a partial
+                    manual transcription of the
+                    available ACMG evidence.
+
+                </p>
+
+            {% endif %}
+
+        {% else %}
+
+            <p>
+
+                No Franklin ACMG criteria have been
+                imported for this variant yet.
+
+            </p>
+
+        {% endif %}
+
+        <p class="scientific-note">
+
+            Evidence strengths are preserved
+            exactly as imported from Franklin.
+
+            This application does not independently
+            recalculate ACMG classifications.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- OMIM AND DISEASE ASSOCIATIONS -->
+
+    <section id="diseases">
+
+        <h2>OMIM &amp; Disease Phenotype Evidence</h2>
+
+        <p>
+
+            Gene-level disease associations,
+            inheritance patterns and evidence
+            imported from Franklin.
+
+        </p>
+
+        {% if diseases %}
+
+            <p>
+
+                Imported associations:
+                <strong>{{ diseases|length }}</strong>
+
+            </p>
+
+            <div class="table-container">
+
+                <table border="1" cellpadding="8">
+
+                    <thead>
+
+                        <tr>
+                            <th>Disease / Phenotype</th>
+                            <th>OMIM Identifier</th>
+                            <th>MONDO Identifier</th>
+                            <th>Evidence Level</th>
+                            <th>Inheritance</th>
+                            <th>Source</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for disease in diseases %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ disease.disease_name }}
+
+                                </td>
+
+                                <td>
+
+                                    {% if disease.omim_url %}
+
+                                        <a href="{{ disease.omim_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            {{ disease.omim_id }}
+
+                                        </a>
+
+                                    {% else %}
+
+                                        {{ display(
+                                            disease.omim_id
+                                        ) }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(
+                                        disease.mondo_id
+                                    ) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ evidence(
+                                        disease.evidence_level
+                                    ) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ disease.inheritance
+                                       or "Unspecified" }}
+
+                                </td>
+
+                                <td>Franklin</td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>
+
+                No gene-disease associations
+                have been imported for this gene yet.
+
+            </p>
+
+        {% endif %}
+
+        <details>
+
+            <summary>Inheritance & Evidence Legend</summary>
+
+            <p>
+                AD: Autosomal dominant
+            </p>
+
+            <p>
+                AR: Autosomal recessive
+            </p>
+
+            <p>
+                Unspecified: Inheritance not specified
+                by the source.
+            </p>
+
+            {% for level in [
+                "Definitive",
+                "Strong",
+                "Moderate",
+                "Supportive",
+                "Limited",
+                "Disputed",
+                "Refuted",
+                "No Known"
+            ] %}
+
+                {{ evidence(level) }}
+
+            {% endfor %}
+
+        </details>
+
+        <p class="scientific-note">
+
+            Gene-disease validity is not
+            equivalent to variant pathogenicity.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- CANCER ASSOCIATIONS -->
+
+    <section id="cancer">
+
+        <h2>
+            Cancer &amp; Hereditary Disease Contexts
+        </h2>
+
+        {% if cancer_associations %}
+
+            <div class="table-container">
+
+                <table border="1" cellpadding="8">
+
+                    <thead>
+
+                        <tr>
+                            <th>Cancer Type</th>
+                            <th>Associated Disease</th>
+                            <th>Evidence Level</th>
+                            <th>Inheritance</th>
+                            <th>Scientific Context</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for association
+                              in cancer_associations %}
+
+                            {% for cancer
+                                  in association.cancer_types %}
+
+                                <tr>
+
+                                    <td>
+
+                                        <strong>
+                                            {{ cancer }}
+                                        </strong>
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ association.disease_name }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ evidence(
+                                            association.evidence_level
+                                        ) }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ association.inheritance
+                                           or "Unspecified" }}
+
+                                    </td>
+
+                                    <td>
+
+                                        {{ (association.context_type
+                                           or "Not available")
+                                           | replace("_", " ")
+                                           | capitalize }}
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>
+
+                No cancer context annotations
+                have been imported for this gene yet.
+
+            </p>
+
+        {% endif %}
+
+        <p class="scientific-note">
+
+            These records describe gene-level
+            cancer contexts, including inherited
+            syndromes, somatic associations,
+            disputed and refuted relationships.
+
+            They do not establish variant-specific
+            or individual cancer risk.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- CLINGEN EVIDENCE COMPARISON -->
+
+    <section id="clingen">
+
+        <h2>ClinGen Gene-Disease Validity</h2>
+
+        <p>
+
+            Comparison of imported Franklin
+            evidence with external ClinGen
+            assessments.
+
+        </p>
+
+        {% if clingen %}
+
+            <div class="table-container">
+
+                <table border="1" cellpadding="8">
+
+                    <thead>
+
+                        <tr>
+                            <th>Disease</th>
+                            <th>Franklin Evidence</th>
+                            <th>ClinGen Evidence</th>
+                            <th>Inheritance</th>
+                            <th>Assessment Date</th>
+                            <th>Record Status</th>
+                            <th>Comparison</th>
+                            <th>Source</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in clingen %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ row.disease_name }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ evidence(
+                                        row.franklin_evidence
+                                    ) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ evidence(
+                                        row.external_evidence
+                                    ) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.inheritance) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.assertion_date) }}
+
+                                </td>
+
+                                <td>
+
+                                    {% if row.latest_imported %}
+
+                                        Latest imported
+
+                                    {% else %}
+
+                                        Historical assessment
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if row.comparison ==
+                                          "Concordant" %}
+
+                                        <span class="evidence-label concordant">
+                                            Concordant
+                                        </span>
+
+                                    {% elif row.comparison ==
+                                            "Different evidence levels" %}
+
+                                        <span class="evidence-label disputed">
+                                            Different evidence levels
+                                        </span>
+
+                                    {% else %}
+
+                                        {{ row.comparison }}
+
+                                    {% endif %}
+
+                                </td>
+
+                                <td>
+
+                                    {% if row.source_url %}
+
+                                        <a href="{{ row.source_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+
+                                            {{ row.external_source }}
+
+                                        </a>
+
+                                    {% else %}
+
+                                        {{ display(
+                                            row.external_source
+                                        ) }}
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>
+
+                No independent ClinGen assessments
+                have been imported for this gene yet.
+
+            </p>
+
+        {% endif %}
+
+        <p class="scientific-note">
+
+            Historical assessments are retained
+            for scientific traceability.
+
+            Latest imported does not necessarily
+            mean the latest available assessment
+            in the external database.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- GNOMAD POPULATION FREQUENCIES -->
+
+    <section id="population">
+
+        <h2>gnomAD Population Frequencies</h2>
+
+        <p>
+
+            Population allele frequencies
+            imported for the corresponding
+            genomic variant.
+
+        </p>
+
+        {% if population %}
+
+            <p>
+
+                Imported frequency records:
+                <strong>{{ population|length }}</strong>
+
+            </p>
+
+            <div class="table-container">
+
+                <table border="1" cellpadding="8">
+
+                    <thead>
+
+                        <tr>
+                            <th>Database</th>
+                            <th>Dataset</th>
+                            <th>Release Family</th>
+                            <th>Exact Release</th>
+                            <th>Population</th>
+                            <th>AC</th>
+                            <th>AN</th>
+                            <th>AF</th>
+                            <th>Homozygotes</th>
+                            <th>Frequency Status</th>
+                            <th>Reporting Source</th>
+                            <th>External Resources</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in population %}
+
+                            <tr>
+
+                                <td>
+
+                                    {{ display(
+                                        row.population_database
+                                    ) }}
+
+                                </td>
+
+                                <td>{{ display(row.dataset) }}</td>
+
+                                <td>
+
+                                    {{ display(row.release_family) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.exact_release) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.population_group) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.allele_count) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.allele_number) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.allele_frequency) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.homozygote_count) }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ (row.frequency_status
+                                       or "Not available")
+                                       | replace("_", " ")
+                                       | capitalize }}
+
+                                </td>
+
+                                <td>
+
+                                    {{ display(row.reporting_source) }}
+
+                                </td>
+
+                                <td>
+
+                                    {% if row.gnomad_url %}
+
+                                        <a href="{{ row.gnomad_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            gnomAD
+                                        </a>
+
+                                    {% endif %}
+
+                                    {% if row.franklin_url %}
+
+                                        <a href="{{ row.franklin_url }}"
+                                           target="_blank"
+                                           rel="noopener noreferrer">
+                                            Franklin
+                                        </a>
+
+                                    {% endif %}
+
+                                    {% if not row.gnomad_url
+                                          and not row.franklin_url %}
+
+                                        Not available
+
+                                    {% endif %}
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <p>
+
+                No population frequencies have
+                been imported for this variant yet.
+
+            </p>
+
+        {% endif %}
+
+        <details>
+
+            <summary>Population Frequency Legend</summary>
+
+            <p>AC: Allele count</p>
+
+            <p>AN: Allele number</p>
+
+            <p>AF: Allele frequency</p>
+
+            <p>
+                Homozygotes: Reported homozygote count.
+            </p>
+
+        </details>
+
+        <p class="scientific-note">
+
+            An observed frequency of zero is different
+            from missing population frequency data.
+
+            Datasets and releases may overlap and
+            must not be summed together.
+
+            Population rarity alone does not establish
+            variant pathogenicity.
+
+        </p>
+
+    </section>
+
+    <hr>
+
+
+    <!-- EXTERNAL SCIENTIFIC RESOURCES -->
+
+    <section id="resources">
+
+        <h2>External Scientific Resources</h2>
+
+        <ul>
+
+            {% if variant.clinvar_id %}
+
+                <li>
+
+                    <a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/{{ variant.clinvar_id }}/"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        View ClinVar Record
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+            {% if variant.gene_symbol %}
+
+                <li>
+
+                    <a href="https://www.omim.org/search?search={{ variant.gene_symbol|urlencode }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Search Gene in OMIM
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://search.clinicalgenome.org/kb/genes/{{ variant.gene_symbol|urlencode }}"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Explore ClinGen Evidence
+
+                    </a>
+
+                </li>
+
+                <li>
+
+                    <a href="https://pubmed.ncbi.nlm.nih.gov/?term={{ variant.gene_symbol|urlencode }}%20hereditary%20cancer"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Search Scientific Publications
+
+                    </a>
+
+                </li>
+
+            {% endif %}
+
+        </ul>
+
+    </section>
+
+    <hr>
+
+    <footer>
+
+        <p>
+            <strong>Hereditary Cancer Explorer</strong>
+        </p>
+
+        <p>
+
+            For research and educational purposes only.
+            Not intended for clinical diagnosis.
+
+        </p>
+
+        <a href="#genomic">Back to Top</a>
+
+    </footer>
+
+</body>
+
+</html>

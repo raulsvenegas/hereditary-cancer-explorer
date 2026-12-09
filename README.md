@@ -71,3 +71,46 @@ The platform has completed a local technical audit.
 Scientific limitations, reproducibility instructions,
 database architecture and deployment requirements
 will be documented before public release.
+
+
+## Complete scientific implementation
+
+The source code includes two operating modes:
+
+- **Public reference mode:** biological reference
+  databases and interactive scientific explorers.
+
+- **Research study mode:** original variant analysis,
+  clinical classification, transcript consequences,
+  protein mapping and molecular interpretation.
+
+The underlying database architecture comprises
+27 reference tables and 15 research tables.
+
+### Scientific validation
+
+The local technical audit verified:
+
+- 68 hereditary cancer-associated reference genes.
+- 69 UniProt protein references.
+- 97 AlphaFold structural models.
+- 66,019 canonical amino acid positions covered.
+- 176 protein coordinate maps.
+- 139,887 residue mapping records.
+- 1,771 PubMed publication records.
+
+Structural predictions and computational mappings
+must not be interpreted as clinical diagnoses.
+
+### Research reproducibility
+
+Research algorithms are preserved in the source code.
+Database credentials and restricted research datasets
+are not included.
+
+Access to study mode requires a separately configured
+research database and authorized data.
+
+Database setup instructions, architecture diagrams
+and scientific limitations are documented as part
+of the academic delivery.

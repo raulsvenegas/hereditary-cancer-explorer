@@ -116,6 +116,7 @@ def parse_json(value):
 
 def load_public_data(password):
 
+    from os import environ as _hce_environ
     connection = get_connection(password)
 
     cursor = connection.cursor(
@@ -129,7 +130,7 @@ def load_public_data(password):
         """)
 
         if cursor.fetchone()["db"] != (
-            "hereditary_cancer_l10"
+            (_hce_environ["HCE_DB_NAME"] if _hce_environ.get("HCE_PUBLIC_DEPLOYMENT") == "1" else "hereditary_cancer_l10")
         ):
 
             raise ValueError(

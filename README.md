@@ -130,3 +130,33 @@ The platform integrates 42 relational tables:
 Schema-only installation scripts are available in
 `database/schema/`. Scientific data population is
 a separate setup step.
+
+
+## Scientific and technical documentation
+
+- [Installation and User Guide](docs/installation.md)
+- [Scientific Methodology](docs/methodology.md)
+- [Validation Report](docs/validation.md)
+- [Performance Benchmark](docs/performance.md)
+- [Data Sources and Governance](docs/data-governance.md)
+- [Complete Documentation](docs/README.md)
+
+## Validation highlights
+
+| Metric | Result |
+|---|---:|
+| Relational database tables | 42 |
+| Documented database columns | 497 |
+| Foreign key constraints | 31 |
+| Reference genes | 68 |
+| Validated AlphaFold models | 97 |
+| Protein coordinate maps | 176 |
+| Residue mapping records | 139,887 |
+| PubMed publications | 1,771 |
+| Final local technical audit failures | 0 |
+
+The reported metrics describe a validated local
+development snapshot. Scientific limitations and
+reproducibility requirements are documented in
+the corresponding reports.
+

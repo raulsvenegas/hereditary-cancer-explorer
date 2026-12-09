@@ -1,0 +1,73 @@
+# Hereditary Cancer Explorer
+
+An integrated bioinformatics platform for exploring
+hereditary cancer-associated genes, genomic annotations,
+protein references, molecular structures and
+scientific evidence.
+
+## Overview
+
+Hereditary Cancer Explorer connects established
+biological databases through a relational data
+architecture and interactive scientific explorers.
+
+The platform integrates genomic, transcriptomic,
+proteomic, structural and bibliographic information
+to support reproducible research workflows.
+
+## Core modules
+
+- Gene Profile
+- Genome Explorer
+- Protein Explorer
+- Protein Coordinate Mapper
+- Molecular 3D Explorer
+- Cancer and Disease Network
+- Scientific Literature Explorer
+- Original Research Methodology
+
+## Technology stack
+
+- Python
+- Flask
+- MySQL
+- Plotly
+- 3Dmol.js
+- HTML, CSS and JavaScript
+
+## Scientific reference sources
+
+- NCBI ClinVar
+- Ensembl
+- UniProt
+- AlphaFold Protein Structure Database
+- NCBI RefSeq
+- ClinGen
+- GenCC
+- MONDO
+- PubMed
+
+## Data governance
+
+Public reference data and restricted research data
+are maintained in separate database environments.
+
+Private research datasets, individual study records,
+database credentials and restricted source exports
+are not distributed through this repository.
+
+Third-party resources remain subject to their
+respective licenses and attribution requirements.
+
+## Research use
+
+This platform is intended for research and
+educational purposes. It is not a clinically
+validated diagnostic or treatment decision system.
+
+## Project status
+
+The platform has completed a local technical audit.
+Scientific limitations, reproducibility instructions,
+database architecture and deployment requirements
+will be documented before public release.

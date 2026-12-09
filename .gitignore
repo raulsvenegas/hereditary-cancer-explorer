@@ -1,0 +1,50 @@
+# Local environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*
+secrets*
+
+# Research data and local databases
+private/
+study_data/
+data/
+exports/
+results/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.vcf
+*.vcf.gz
+*.sql
+*.db
+*.sqlite*
+*.pkl
+*.pickle
+*.parquet
+
+# Reports and temporary files
+*.log
+*.bak*
+*.backup
+*.old
+*.orig
+*.tmp
+*.zip
+*.gz
+
+# Local development
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

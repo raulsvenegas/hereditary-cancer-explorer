@@ -1,0 +1,15 @@
+*
+!*.py
+!requirements.txt
+!requirements-production.txt
+!templates/
+!templates/**
+!static/
+!static/**
+!licenses/
+!licenses/**
+!THIRD_PARTY_NOTICES.md
+**/__pycache__/
+**/*.bak*
+**/*.log
+**/.env*

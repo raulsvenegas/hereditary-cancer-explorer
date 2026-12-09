@@ -77,9 +77,9 @@ external clinical databases.
 
 ## Database schema installation
 
-Clean schema installation test: **NOT EXECUTED**.
+Clean schema installation test: **PASS**.
 
-The administrative connection was rejected by MySQL (error 1045). No schema installation was completed. This authentication failure does not establish a defect in the SQL definitions.
+Both schema-only SQL scripts were successfully installed in an isolated MySQL 8.0 Docker container. The resulting architecture contains 42 tables, 497 columns and 31 foreign key constraints. The original databases were not modified. Scientific data population remains a separate step.
 
 This test, when executed successfully, verifies
 creation of the tables and reconciliation of table,

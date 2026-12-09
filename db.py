@@ -13,6 +13,21 @@ from urllib.parse import urlparse
 
 def get_connection(password):
 
+
+    # Production connection configuration.
+    import os
+
+    if os.environ.get("HCE_PUBLIC_DEPLOYMENT") == "1":
+
+        return mysql.connector.connect(
+            host=os.environ["HCE_DB_HOST"],
+            port=int(os.environ.get("HCE_DB_PORT", "3306")),
+            user=os.environ["HCE_DB_USER"],
+            password=os.environ["HCE_DB_PASSWORD"],
+            database=os.environ["HCE_DB_NAME"],
+            connection_timeout=10
+        )
+
     return mysql.connector.connect(
         host="localhost",
         user="flask_reader",
@@ -22,6 +37,16 @@ def get_connection(password):
 
 
 def get_study_connection(password):
+
+
+    import os
+
+    if os.environ.get("HCE_PUBLIC_DEPLOYMENT") == "1":
+
+        raise PermissionError(
+            "Study database access is disabled "
+            "in the public deployment."
+        )
 
     return mysql.connector.connect(
         host="localhost",

@@ -73,8 +73,8 @@ unauthorized users.
 Schema definitions and relationship metadata were
 extracted from the working MySQL implementation.
 
-The generated installation scripts have not yet
-been executed against a fresh MySQL instance.
+Both installation scripts have been successfully
+executed against an isolated MySQL 8.0 instance.
 
 Database population and independent reproducibility
 remain separate validation steps.

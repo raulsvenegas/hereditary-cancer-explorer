@@ -48,3 +48,8 @@ results/
 .idea/
 .DS_Store
 Thumbs.db
+
+
+# Approved schema-only definitions
+!/database/schema/public_reference.sql
+!/database/schema/research_study.sql

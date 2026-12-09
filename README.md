@@ -114,3 +114,19 @@ research database and authorized data.
 Database setup instructions, architecture diagrams
 and scientific limitations are documented as part
 of the academic delivery.
+
+
+## Database architecture
+
+The platform integrates 42 relational tables:
+27 public reference tables and 15 research tables.
+
+- [Database architecture](docs/database/README.md)
+- [Complete ER diagram](docs/database/complete-architecture.md)
+- [Public reference ER diagram](docs/database/public-reference-erd.md)
+- [Research study ER diagram](docs/database/research-study-erd.md)
+- [Data dictionary](docs/database/data-dictionary.md)
+
+Schema-only installation scripts are available in
+`database/schema/`. Scientific data population is
+a separate setup step.

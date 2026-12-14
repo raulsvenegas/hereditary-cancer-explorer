@@ -643,6 +643,9 @@ def api_statistics():
 from science_preview import science
 app.register_blueprint(science)
 
+from brca1_case import cases
+app.register_blueprint(cases)
+
 
 from cancer_explorer import cancer
 app.register_blueprint(cancer)

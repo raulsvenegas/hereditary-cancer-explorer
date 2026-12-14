@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BRCA1 reference comparison | Hereditary Cancer Explorer</title>
+    <meta name="description" content="Follow one public BRCA1 variant across two reference transcripts and verify the corresponding protein residue.">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/brca1-case.css') }}">
+    <script defer src="{{ url_for('static', filename='js/brca1-case.js') }}"></script>
+</head>
+<body>
+<main class="brca-case">
+    <div class="brca-intro">
+        <h1>One BRCA1 variant, two coordinates</h1>
+        <p>Switch transcript to see why the same DNA change is described at two different positions in the protein.</p>
+        <p class="brca-allele">
+            <span>GRCh38</span> <code>{{ genomic_change }}</code>
+            <a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/17661/">{{ clinvar_accession }}</a>
+        </p>
+    </div>
+
+    <section class="brca-panel" aria-labelledby="brca-references">
+        <h2 id="brca-references">Choose a transcript</h2>
+        <div class="brca-options">
+            {% for item, href, selected in options %}
+            <a class="brca-option" href="{{ href }}"{% if selected %} aria-current="true"{% endif %}>
+                <strong>{{ item.label }}</strong>
+                <code>{{ item.transcript }}</code>
+                <span>p.Cys{{ item.variant_position }}Gly</span>
+            </a>
+            {% endfor %}
+        </div>
+        <p class="brca-control">
+            <a href="{{ control_url }}"{% if not matches and position == 61 %} aria-current="true"{% endif %}>Test position 61 on the alternative protein</a>
+        </p>
+    </section>
+
+    <section class="brca-panel" aria-labelledby="brca-result">
+        <h2 id="brca-result">{{ "Reference residue matches" if matches else "Reference residue mismatch" }}</h2>
+        <p class="brca-reference"><code>{{ reference.protein }}</code> · Position {{ position }}</p>
+        <ol class="brca-residues" aria-label="Five reference residues around position {{ position }}">
+            {% for number, letter in residues %}
+            <li{% if number == position %} class="brca-focus {{ 'brca-match' if matches else 'brca-mismatch' }}"{% endif %}>
+                <span class="brca-index">{{ number }}</span>
+                <code>{{ letter }}</code>
+            </li>
+            {% endfor %}
+        </ol>
+        {% if matches %}
+        <p>The reference has <strong>cysteine (C)</strong> at position {{ position }}. ClinVar describes this allele as <code>{{ reference.coding_change }} (p.Cys{{ position }}Gly)</code> on <code>{{ reference.transcript }}</code>.</p>
+        <div class="brca-actions">
+            <a href="{{ url_for('molecular.explorer', gene='BRCA1', accession='P38398', model='AF-P38398-F1', position=61) }}">Open canonical residue 61 in 3D</a>
+            <a href="https://www.rcsb.org/structure/1JM7">Open experimental structure 1JM7</a>
+        </div>
+        {% else %}
+        <p>This check expects <strong>cysteine (C)</strong>, but position {{ position }} in <code>{{ reference.protein }}</code> is <strong>{{ observed_name }} ({{ observed }})</strong>.</p>
+        <p><a href="{{ correction_url }}">Check position {{ reference.variant_position }} on this reference</a></p>
+        {% endif %}
+    </section>
+
+    <section class="brca-panel brca-share" aria-labelledby="brca-share-heading">
+        <h2 id="brca-share-heading">Share this check</h2>
+        <p>The link preserves the case version, reference and position.</p>
+        <div class="brca-actions">
+            <a id="brca-case-link" href="{{ share_url }}">Permanent link</a>
+            <button id="brca-copy-link" type="button" hidden>Copy link</button>
+            <span id="brca-copy-status" role="status"></span>
+        </div>
+    </section>
+
+    <details class="brca-notes">
+        <summary>Sources and scope</summary>
+        <p>This guided example uses public records checked against ClinVar and two versioned RefSeq sequences. The sequence check compares the selected residue with the expected cysteine. The 3D links show the reference residue in a predicted model or the experimental BRCA1–BARD1 structure.</p>
+        <ul>
+            <li><a href="https://www.ncbi.nlm.nih.gov/clinvar/variation/17661/">NCBI ClinVar record {{ clinvar_accession }}</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/protein/NP_009225.1">NCBI RefSeq NP_009225.1</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/protein/NP_001395395.1">NCBI RefSeq NP_001395395.1</a></li>
+            <li><a href="https://www.rcsb.org/structure/1JM7">RCSB PDB 1JM7, BRCA1–BARD1</a></li>
+        </ul>
+    </details>
+</main>
+</body>
+</html>

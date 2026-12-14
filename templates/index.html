@@ -394,6 +394,16 @@ body.hce-home #hce-global-nav .hce-secondary {
     }
 }
 
+.hero-case-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 14px;
+    color: var(--hce-gold, #f2d294);
+    font-weight: 750;
+    text-underline-offset: 4px;
+}
+
 .explorer-card h3 {
     margin: 15px 0 5px;
     font-size: 19px;
@@ -910,6 +920,10 @@ href="{{ root }}/science?gene={{ symbol }}">
 {% endfor %}
 
 </div>
+
+{% if not study_mode %}
+<a class="hero-case-link" href="{{ url_for('cases.brca1') }}">Try the guided BRCA1 case <span aria-hidden="true">&nbsp;›</span></a>
+{% endif %}
 
 </div>
 

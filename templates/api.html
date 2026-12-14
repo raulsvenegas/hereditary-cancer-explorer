@@ -32,7 +32,7 @@
         <tbody>
             <tr>
                 <td>GET</td>
-                <td>/api/genes</td>
+                <td><a href="/api/genes" target="_blank" rel="noopener noreferrer">/api/genes</a></td>
                 <td>Retrieve all available genes.</td>
                 <td>
                     <a href="/api/genes" target="_blank">
@@ -43,7 +43,7 @@
 
             <tr>
                 <td>GET</td>
-                <td>/api/genes/{gene}</td>
+                <td><a href="/api/genes/BRCA1" target="_blank" rel="noopener noreferrer">/api/genes/{gene}</a></td>
                 <td>Retrieve variants and protein information.</td>
                 <td>
                     <a href="/api/genes/BRCA1" target="_blank">
@@ -54,7 +54,7 @@
 
             <tr>
                 <td>GET</td>
-                <td>/api/statistics</td>
+                <td><a href="/api/statistics" target="_blank" rel="noopener noreferrer">/api/statistics</a></td>
                 <td>Retrieve database statistics.</td>
                 <td>
                     <a href="/api/statistics" target="_blank">
@@ -81,7 +81,15 @@
     </pre>
     {% endraw %}
 
-    <h2>Python Integration</h2>
+    <h2>Live API Example</h2>
+<p id="hce-live-api-example">
+    <a href="https://hereditary-cancer-explorer.up.railway.app/api/genes/BRCA1"
+       target="_blank" rel="noopener noreferrer">
+        https://hereditary-cancer-explorer.up.railway.app/api/genes/BRCA1
+    </a>
+</p>
+
+<h2>Python Integration</h2>
 
     <p>
         Researchers can retrieve data directly from Python
@@ -91,7 +99,7 @@
     <pre>
 import requests
 
-url = "http://127.0.0.1:5000/api/genes/BRCA1"
+url = "https://hereditary-cancer-explorer.up.railway.app/api/genes/BRCA1"
 
 response = requests.get(url)
 

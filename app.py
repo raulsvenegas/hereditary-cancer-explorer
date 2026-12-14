@@ -521,6 +521,11 @@ def help_page():
     return render_template("help.html")
 
 
+@app.route("/contact")
+def contact_page():
+    return render_template("contact.html")
+
+
 @app.route("/api")
 def api_page():
 

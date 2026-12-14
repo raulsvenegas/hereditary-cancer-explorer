@@ -22,6 +22,7 @@ STUDY_LINKS = [('Study Dashboard', '/study/research'), ('Study Variants', '/stud
 SUPPORT_LINKS = [
     ("About", "/about"),
     ("Help", "/help"),
+    ("Contact", "/contact"),
     ("API", "/api")
 ]
 
